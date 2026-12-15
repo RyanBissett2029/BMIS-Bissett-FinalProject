@@ -167,7 +167,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 20px 4
         <div>
           <label class="f" for="latest">Done by</label>
           <select id="latest">
-            <option value="1080">6:00 PM (any)</option>
+            <option value="1320">Any time (incl. evenings)</option>
+            <option value="1080">6:00 PM</option>
             <option value="1020">5:00 PM</option>
             <option value="960">4:00 PM</option>
             <option value="900">3:00 PM</option>
@@ -201,7 +202,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 20px 4
 </main>
 
 <footer>
-  ZagPlan is a student project for BMIS 235 and is not an official Gonzaga University tool. Requirements come from the Gonzaga undergraduate catalog. Section times are <b>samples</b> for planning practice. Always confirm real sections in Zagweb and check your plan with your advisor.
+  ZagPlan is a student project for BMIS 235 and is not an official Gonzaga University tool. Requirements come from the Gonzaga undergraduate catalog. Spring 2027 sections, times and professors come from Zagweb's public class search (snapshot Dec 15, 2026); other terms use <b>sample</b> times. Always confirm real sections in Zagweb and check your plan with your advisor.
 </footer>
 
 <script>
@@ -249,11 +250,13 @@ const C = {
   MKTG418:{t:"Personal Selling",cr:3,up:1,pre:[["MKTG310"]]},
   MKTG420:{t:"Data Visualization",cr:3,up:1,pre:[["MKTG310"]]},
   // MIS / Analytics
-  BMIS331:{t:"Problem Solving & Programming Techniques",cr:3,up:1,pre:[["BMIS235"]]},
-  BMIS342:{t:"Data Analytics for Business",cr:3,up:1,pre:[["BMIS331"]]},
-  BMIS441:{t:"Database Management",cr:3,up:1,pre:[["BMIS235"]]},
-  BMIS444:{t:"Information Systems Analysis & Design",cr:3,up:1,pre:[["BMIS331"]]},
+  BMIS301:{t:"Systems Analysis & Design w/ Programming",cr:3,up:1,pre:[["BMIS235"]]},
+  BMIS302:{t:"Database Management & Analysis",cr:3,up:1,pre:[["BMIS235"]]},
+  BMIS342:{t:"Data Analytics for Business",cr:3,up:1,pre:[["BMIS301"]]},
+  BMIS443:{t:"Techniques for Web & Mobile Business",cr:3,up:1,pre:[["BMIS235"]]},
   BMIS445:{t:"Analytics Practicum",cr:3,up:1,pre:[["BMIS235"]]},
+  BMIS447:{t:"Applied AI in Business",cr:3,up:1,pre:[["BMIS301"],["BMIS302"]]},
+  BMIS489:{t:"Special Topics Seminar",cr:3,up:1,pre:[["BMIS235"]]},
   // Economics
   ECON301:{t:"Intermediate Microeconomics",cr:3,up:1,pre:[["ECON201"]]},
   ECON302:{t:"Intermediate Macroeconomics",cr:3,up:1,pre:[["ECON202"]]},
@@ -316,11 +319,11 @@ const ECON_APPLIED=["ECON320","ECON322","ECON324","ECON325","ECON330","ECON334"]
 const PROGRAMS = {
   FIN:{name:"Business Admin · Finance",conc:[S("Intermediate Finance","BFIN322"),S("Financial Reporting & Analysis","BFIN367"),S("Investment Analysis","BFIN422"),S("Financial Management Cases","BFIN423"),S("Finance elective",["BFIN324","BFIN325","BFIN327","BFIN424","BFIN426"],{elec:1})]},
   MKTG:{name:"Business Admin · Marketing",conc:[S("Consumer Behavior","MKTG315"),S("Marketing Research","MKTG330"),S("Marketing Communications","MKTG402"),S("Marketing Strategy","MKTG419"),S("Marketing elective",["MKTG318","MKTG410","MKTG415","MKTG417","MKTG418","MKTG420","ECON355"],{elec:1})]},
-  MIS:{name:"Business Admin · Management Information Systems",conc:[S("Programming","BMIS331"),S("Data Analytics","BMIS342"),S("Database Management","BMIS441"),S("Systems Analysis & Design","BMIS444")]},
-  BA:{name:"Business Admin · Business Analytics",conc:[S("Programming","BMIS331"),S("Data Analytics","BMIS342"),S("Regression Analysis","ECON355"),S("Database Management","BMIS441"),S("Analytics Practicum","BMIS445")]},
+  MIS:{name:"Business Admin · Management Information Systems",conc:[S("Systems Analysis & Design","BMIS301"),S("Database Management","BMIS302"),S("Applied MIS course",["BMIS443","BMIS445"],{elec:1}),S("Advanced MIS topic",["BMIS447","BMIS489"],{elec:1})]},
+  BA:{name:"Business Admin · Business Analytics",conc:[S("Systems Analysis & Design","BMIS301"),S("Database Management","BMIS302"),S("Data Analytics","BMIS342"),S("Regression Analysis","ECON355"),S("Analytics Practicum","BMIS445")]},
   ECON:{name:"Business Admin · Economics",conc:[S("Macro theory",["ECON302","ECON352"]),S("Micro theory",["ECON301","ECON351"]),S("Regression Analysis","ECON355"),S("Applied micro course",ECON_APPLIED,{elec:1}),S("Economics elective",[...ECON_APPLIED,"ECON301","ECON302","ECON351","ECON352","ECON311","ECON321"],{elec:1})]},
   HRM:{name:"Business Admin · Human Resource Management",conc:[S("Recruitment & Selection","MGMT400"),S("Compensation & Appraisal","MGMT405"),S("Training & Development","MGMT410"),S("Employment Law","MGMT415")]},
-  OSCM:{name:"Business Admin · Operations & Supply Chain",conc:[S("Operations elective 1",["OPER345","OPER346","OPER347","OPER348"],{elec:1}),S("Operations elective 2",["OPER345","OPER346","OPER347","OPER348"],{elec:1}),S("Related elective",["OPER345","OPER346","OPER347","OPER348","MKTG415","BFIN327","BMIS441"],{elec:1}),S("Capstone","OPER440")]},
+  OSCM:{name:"Business Admin · Operations & Supply Chain",conc:[S("Operations elective 1",["OPER345","OPER346","OPER347","OPER348"],{elec:1}),S("Operations elective 2",["OPER345","OPER346","OPER347","OPER348"],{elec:1}),S("Related elective",["OPER345","OPER346","OPER347","OPER348","MKTG415","BFIN327","BMIS302"],{elec:1}),S("Capstone","OPER440")]},
   ENTR:{name:"Business Admin · Entrepreneurship & Innovation",intlOnly:1,conc:[S("Creativity & Innovation","BENT490"),S("Creating New Ventures","BENT491"),S("Venture type",["BENT492","BENT493"],{elec:1}),S("Experiential","INTERN")]},
   ACCT:{name:"Accounting (BBA)",acct:1,conc:[S("Data Analysis for Accountants","ACCT311"),S("Intermediate Financial I","ACCT360"),S("Intermediate Financial II","ACCT361"),S("Cost Accounting","ACCT363"),S("Federal Taxation I","ACCT365"),S("Auditing","ACCT464"),S("Accounting elective","ACCTELEC",{elec:1})]},
 };
@@ -340,7 +343,8 @@ function slotsFor(pk){
 
 /* ---------- helpers ---------- */
 const code=k=>C[k].code||k.replace(/^([A-Z]+)(\d.*)$/,"$1 $2");
-const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const ALIAS={BMIS331:"BMIS301",BMIS441:"BMIS302"}; // old numbers -> current catalog
+const norm=s=>{const k=s.toUpperCase().replace(/[^A-Z0-9]/g,"");return ALIAS[k]||k;};
 const has=(set,groups)=>(groups||[]).every(g=>g.some(x=>set.has(x)));
 const gateMet=set=>has(set,GATE);
 function eligible(k,set,standing){
@@ -388,8 +392,26 @@ const PATTERNS=[
   ["TR",480,555],["TR",565,640],["TR",650,725],["TR",795,870],["TR",880,955],["TR",965,1040],["MW",965,1040]
 ];
 function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+/* Real Spring 2027 sections from Gonzaga's public class search (main campus).
+   Each: [section, CRN, professor, [[days, start, end], ...], enrolled, capacity] */
+const ZAGWEB={termIdx:1,term:"Spring 2027",asOf:"Dec 15, 2026",sections:{"ACCT260":[["01","20063","Hoag, Matt",[["TR",755,830]],32,32],["02","20064","McNellis, Casey",[["MWF",545,595]],27,32],["03","22517","TBA",[["R",1110,1260]],18,32],["04","23723","DeHart, Cathy (She)",[["MWF",805,855]],32,32],["05","23724","DeHart, Cathy (She)",[["MWF",610,660]],32,32],["06","23725","DeHart, Cathy (She)",[["MWF",675,725]],32,32]],"ACCT261":[["01","20648","LaBelle, Jillian (She)",[["TR",570,645]],32,32],["02","20385","LaBelle, Jillian (She)",[["TR",660,735]],32,32],["03","20511","Kern, Sara",[["MWF",610,660]],32,32],["04","20779","Kern, Sara",[["MWF",675,725]],32,32]],"ACCT311":[["01","20982","Ha, Joo (She)",[["MW",870,945]],26,26],["02","22735","Ha, Joo (She)",[["MW",960,1035]],26,26]],"ACCT361":[["01","20065","McNellis, Casey",[["TR",845,920]],47,52],["02","20587","McNellis, Casey",[["TR",935,1010]],21,52]],"ACCT362":[["01","21315","Mendoza, Alejandro",[["M",1110,1260]],15,24]],"ACCT363":[["01","20452","Law, Dan",[["TR",660,735]],51,56],["02","20453","Law, Dan",[["TR",570,645]],55,56]],"ACCT365":[["01","21867","LaBelle, Jillian (She)",[["TR",755,830]],37,35],["02","24275","TBA",[["TR",480,555]],13,24]],"ACCT366":[["01","20399","TBA",[["MW",455,530]],29,50]],"ACCT377":[["01","23380","DeHart, Cathy (She)",[["TR",845,920]],16,20]],"ACCT464":[["01","20454","Zaman, Andrea",[["TR",755,830]],55,55]],"ACCT471":[["01","23991","Kern, Sara",[["M",945,1095]],0,0]],"ACCT489":[["01","21029","LaBelle, Jillian (She)",[],9,25],["02","22169","McNellis, Casey",[["F",870,1110]],0,20]],"ACCT497":[["01","20067","Hucke, Vicki (She); Pepper, Molly",[],2,0]],"BENT490":[["01","20068","Oswalt, Jeff",[["M",1080,1230]],31,30]],"BENT491":[["01","20149","Stuchell, Jenny",[["W",1080,1230]],14,30]],"BENT493":[["01","20392","West, Kyle (He)",[["T",1025,1175]],10,27]],"BFIN320":[["01","23970","Cai, Wensheng",[["M",1110,1260]],9,50],["02","20400","Akter, Maimuna (She)",[["TR",660,735]],35,35],["03","20455","Zhang, Yelin",[["MWF",610,660]],33,35],["04","22746","Akter, Maimuna (She)",[["TR",570,645]],33,35]],"BFIN322":[["01","21317","Zhang, Yelin",[["MWF",675,725]],35,35],["02","20070","Zhang, Yelin",[["MWF",805,855]],23,25],["03","20671","Zhang, Yelin",[["MWF",870,920]],12,35]],"BFIN367":[["01","22515","Ha, Joo (She)",[["MWF",675,725]],40,40]],"BFIN422":[["02","22089","Barbery, Tyrone",[["T",1110,1260]],48,40]],"BFIN423":[["01","21185","Morscheck, Justin",[["MWF",545,595]],26,25],["02","20465","Morscheck, Justin",[["MWF",610,660]],25,25],["03","22726","Morscheck, Justin",[["MWF",675,725]],24,24]],"BFIN424":[["01","22745","TBA",[["M",1110,1260]],40,40]],"BFIN426":[["01","21027","McQuilkin, Kevin",[["T",935,1085]],19,20]],"BFIN429A":[["01","20857","Barnes, Bud",[["M",610,660]],4,0]],"BFIN429C":[["01","20858","Barnes, Bud",[["W",610,660]],0,15]],"BMIS235":[["01","20859","Correia, John",[["MWF",545,595]],30,30],["02","20860","Buck, Thomas",[["T",1080,1230]],26,30],["03","20344","Correia, John",[["MWF",610,660]],30,30],["04","21151","Correia, John",[["MWF",675,725]],30,30],["05","20681","Correia, John",[["MWF",805,855]],30,30],["07","21189","Buck, Thomas",[["M",1080,1230]],13,30]],"BMIS245":[["01","21754","Mahan, Diane (She)",[["TR",1025,1100]],14,35]],"BMIS301":[["01","23962","TBA",[["T",1080,1230]],25,25]],"BMIS302":[["01","23963","Xiao, Shan",[["MWF",610,660]],25,25],["02","23964","Xiao, Shan",[["MWF",675,725]],25,25]],"BMIS342":[["01","20861","Morehead, Graham",[["TR",935,1010]],24,25]],"BMIS443":[["01","21093","Ruder, Robert",[["TR",935,1010]],24,38]],"BMIS445":[["01","23965","TBA",[["W",1080,1230]],22,25]],"BMIS489":[["01","23966","TBA",[["R",1080,1230]],18,25]],"BUSN101":[["01","20983","Stevens, Christopher",[["T",1080,1230]],13,80]],"BUSN111":[["01","21158","Ficklin, Tysen",[],52,400],["02","21159","Hershey, Ryan",[["M",935,1070]],8,27]],"BUSN230":[["01","20071","Estrada, Jaime",[["TR",1025,1100]],36,35],["03","20490","Estrada, Jaime",[["TR",935,1010]],38,35],["04","20865","Holcomb, Ryan",[["MW",970,1045]],35,35]],"BUSN283":[["01","20347","Hackney, Donald",[["TR",845,920]],49,50],["02","20072","Hackney, Donald",[["TR",935,1010]],41,50],["03","21094","Hackney, Donald",[["MW",935,1005]],22,50]],"BUSN430":[["01","20468","Howard, Bruce",[["TR",845,920]],13,30]],"BUSN470":[["01","20866","LeBret, Rebecca",[["T",1025,1175]],16,22]],"BUSN480":[["01","20348","Leithauser, Adriane (She)",[["MWF",610,660]],30,30],["02","20360","Leithauser, Adriane (She)",[["MWF",675,725]],24,30],["03","22182","Steverson, Brian",[["TR",845,920]],36,30],["04","20361","Leithauser, Adriane (She)",[["TR",845,920]],33,30],["05","20512","Leithauser, Adriane (She)",[["TR",935,1010]],26,30]],"BUSN481":[["01","20745","Blazquez, Daniel",[["W",1080,1230]],30,32],["02","23616","Awotoye, Yemisi",[["TR",570,645]],30,30],["03","20073","O'Callaghan, Jennifer",[["W",1080,1230]],26,32],["04","23617","Awotoye, Yemisi",[["TR",660,735]],31,30],["05","20613","Berkompas, Kevin",[["M",1110,1260]],12,32],["06","21529","Trosine, Jason (He)",[["T",1110,1260]],32,32],["07","23618","Awotoye, Yemisi",[["TR",755,830]],32,30]],"BUSN491":[["01","22754","Angle, Ray",[],0,0]],"ECON200":[["01","20625","Beck, John",[["MWF",935,985]],19,30]],"ECON201":[["03","20867","Barnes, Bud",[["MWF",870,920]],26,30],["04","20868","Barnes, Bud",[["MWF",805,855]],30,30],["06","21613","Kondaridze, Magda",[["TR",845,920]],25,30],["15","21612","Kondaridze, Magda",[["TR",755,830]],31,30]],"ECON202":[["01","20869","Johnson, Erica",[["MWF",610,660]],39,40],["02","21138","Tackett, Maria",[["MWF",610,660]],40,40],["03","20387","Tackett, Maria",[["MWF",675,725]],39,0],["05","21140","Casolari, Amber (She)",[["W",1000,1150]],25,40],["06","24211","Johnson, Erica",[["MWF",545,595]],9,40]],"ECON302":[["01","21409","Herzog, Ryan",[["MWF",545,595]],22,40],["02","21408","Herzog, Ryan",[["MWF",610,660]],39,40]],"ECON311":[["01","21411","Voy, Annie",[["TR",755,830]],29,30],["02","21410","Voy, Annie",[["TR",660,735]],25,30]],"ECON325":[["01","23413","Carlston, Kelsey",[["TR",570,645]],26,35]],"ECON330":[["01","21614","Kondaridze, Magda",[["TR",570,645]],28,30]],"ECON333":[["01","21059","Johnson, Erica",[["MWF",675,725]],29,30]],"ECON355":[["01","21414","Carlston, Kelsey",[["TR",755,830]],30,30],["02","20968","Carlston, Kelsey",[["TR",845,920]],19,27]],"ECON451":[["01","20870","Tackett, Maria",[["MW",870,945]],14,24]],"ECON497":[["01","21565","Hucke, Vicki (She); Pepper, Molly",[],0,0]],"ECON499":[["01","20416","Voy, Annie",[],15,40]],"MATH100":[["01","20566","Kozubenko, Olga",[["MWF",545,595]],21,22],["02","22397","Kozubenko, Olga",[["MWF",675,725]],22,22]],"MATH103":[["01","20497","Powers, Sarah",[["TR",570,645]],29,30],["02","20498","Powers, Sarah",[["TR",845,920]],29,30]],"MATH104":[["01","20477","Kozubenko, Olga",[["MWF",805,855]],20,22],["02","20669","Kozubenko, Olga",[["MWF",610,660]],19,22]],"MATH114":[["01","20406","Powers, Sarah",[["TR",660,735]],29,30],["02","20943","Powers, Sarah",[["TR",935,1010]],28,30],["03","20314","Wilderson, Kelly",[["TR",755,830]],30,30],["04","20478","Goodwin, Colleen",[["MWF",480,530]],15,30],["05","21271","Goodwin, Colleen",[["MWF",545,595]],28,30]],"MATH121":[["01","20024","Goodwin, Colleen",[["MWF",610,660]],35,35],["02","20025","Axon, Logan",[["MWF",935,985]],36,35],["03","20026","Goodwin, Colleen",[["MWF",675,725]],35,35],["04","22398","Axon, Logan",[["MWF",870,920]],36,35]],"MATH147":[["01","20027","Shultis, Katharine (She)",[["R",845,895],["MWF",870,920]],14,32]],"MATH148":[["01","21272","Larson, Dean",[["MWF",545,595]],21,22],["02","23247","Larson, Dean",[["MWF",480,530]],19,22]],"MATH157":[["01","20028","Ray, Rob",[["MWF",480,530],["T",505,555]],19,17],["02","20029","Mamun, Abdulla",[["T",780,830],["MWF",805,855]],13,17],["03","21118","Mamun, Abdulla",[["T",595,645],["MWF",610,660]],7,27]],"MATH180":[["01","21112","Buch, Kelly (She)",[["F",740,790]],2,35]],"MATH231":[["01","20350","Shultis, Katharine (She)",[["MWF",805,855]],18,32]],"MATH258":[["01","20944","Coufal, Vesta",[["MWF",480,530],["T",480,530]],23,28],["02","21456","Coufal, Vesta",[["MWF",545,595],["T",570,620]],27,28],["03","20030","Cangelosi, Richard",[["R",660,710],["MWF",675,725]],27,28],["04","22400","Cangelosi, Richard",[["R",780,830],["MWF",805,855]],20,28],["05","24077","McKenzie, Tom",[["R",570,620],["MWF",610,660]],29,28]],"MATH259":[["02","20987","Jensen, Nellie",[["T",780,830],["MWF",805,855]],23,28],["03","20499","Alsaker, Melody",[["MWF",870,920],["R",870,920]],28,28],["04","23493","Alsaker, Melody",[["MWF",935,985],["R",935,985]],29,28]],"MATH260":[["01","20031","Ghrist, Michelle",[["MWF",545,595]],13,17],["02","21273","Buch, Kelly (She)",[["MWF",675,725]],19,20],["03","20032","Buch, Kelly (She)",[["MWF",870,920]],20,20]],"MATH301":[["01","22401","Axon, Logan",[["TR",845,920]],19,24]],"MATH321":[["01","20034","Madrid Jaramillo, Silvia",[["MWF",675,725]],21,20],["02","24231","Madrid Jaramillo, Silvia",[["MWF",545,595]],20,20],["03","20947","Madrid Jaramillo, Silvia",[["MWF",870,920]],21,20],["04","22402","Madrid Jaramillo, Silvia",[["MWF",805,855]],22,20]],"MATH328":[["01","23494","Jensen, Nellie",[["MWF",870,920]],18,21]],"MATH335":[["01","21075","Stover, Joseph",[["MWF",675,725]],20,24]],"MATH339":[["01","20035","Hogle, Eric",[["MWF",675,725]],15,24]],"MATH360":[["01","23842","Ghrist, Michelle",[],3,15]],"MATH414":[["01","23495","McKenzie, Tom",[["MWF",545,595]],10,24]],"MATH423":[["01","23496","Stover, Joseph",[["MWF",610,660]],14,24]],"MATH437":[["01","23497","Hogle, Eric",[["MWF",870,920]],13,21]],"MATH450":[["01","21750","Mamun, Abdulla",[],6,8]],"MATH454":[["01","20708","Ghrist, Michelle",[["MWF",805,855]],17,21]],"MATH459":[["01","23498","Hogle, Eric",[["MWF",935,985]],10,21]],"MGMT350":[["01","20075","Trosine, Amy",[["T",1110,1260]],30,30],["02","20875","Bull Schaefer, Rebecca (She)",[["MWF",545,595]],36,35],["03","20076","Husted, Gregory",[["W",1080,1230]],30,30],["04","21136","Van Dellen, Stephanie",[["TR",845,920]],34,30],["05","21926","Van Dellen, Stephanie",[["TR",660,735]],34,30]],"MGMT355":[["01","21026","Pepper, Molly",[["TR",480,555]],18,32]],"MGMT410":[["01","20876","Van Dellen, Stephanie",[["TR",935,1010]],28,30]],"MGMT415":[["01","20877","Bull Schaefer, Rebecca (She)",[["MWF",610,660]],15,15],["02","20747","Bull Schaefer, Rebecca (She)",[["MWF",675,725]],13,15]],"MKTG310":[["01","20367","Kim, Danny (He)",[["MWF",480,530]],36,35],["02","22723","Rockwell, Stephanie (She)",[["M",935,1085]],35,35],["03","20077","Zavala Trevino, Mariella",[["TR",570,645]],35,35],["04","20078","Zavala Trevino, Mariella",[["TR",660,735]],35,35],["05","20659","Rockwell, Stephanie (She)",[["M",1105,1250]],35,35],["06","22113","Bozman, Carl",[["W",935,1085]],7,35]],"MKTG315":[["01","20080","Loroz, Peggy Sue",[["TR",755,830]],30,30],["02","20079","Loroz, Peggy Sue",[["TR",845,920]],14,30]],"MKTG318":[["01","21115","Valente, Faith (She)",[["W",935,1085]],29,30]],"MKTG319":[["01","22705","Bunch, Jeffrey",[["M",1105,1250]],29,30]],"MKTG330":[["01","20737","Kim, Danny (He)",[["MWF",805,855]],28,30],["02","20738","Kim, Danny (He)",[["MWF",870,920]],15,30]],"MKTG402":[["01","20878","Bozman, Carl",[["TR",845,920]],25,25],["02","21798","Bozman, Carl",[["TR",935,1010]],18,30]],"MKTG410":[["01","20879","Vann, Richard",[["MWF",610,660]],20,20],["02","20880","Vann, Richard",[["MWF",675,725]],17,20]],"MKTG417":[["01","23792","Kurpis, Lada",[["TR",935,1010]],27,30]],"MKTG418":[["01","24212","Vann, Richard",[["MWF",545,595]],8,30]],"MKTG419":[["01","20082","Kurpis, Lada",[["TR",570,645]],19,30],["02","20083","Kurpis, Lada",[["TR",660,735]],30,30]],"MKTG490":[["01","21801","Zavala Trevino, Mariella",[["TR",755,830]],7,0]],"OPER340":[["01","20084","Thatte, Ashish",[["TR",845,920]],37,35],["02","20085","Thatte, Ashish",[["TR",935,1010]],36,35],["03","20422","Zeng, Jacob (He)",[["MWF",610,660]],35,35],["05","22107","Zeng, Jacob (He)",[["MWF",675,725]],35,35]],"OPER345":[["01","23524","Beqiri, Mirjeta (She)",[["TR",845,920]],19,30]],"OPER346":[["01","20979","Eastman, Matt (He)",[["T",1110,1260]],16,30]],"OPER347":[["01","23840","Thatte, Ashish",[["M",1110,1260]],11,30]]}};
+let PLAN_TERM=1;
+const realTerm=()=>PLAN_TERM===ZAGWEB.termIdx;
+// Is course k on the real schedule for the term being planned? (other terms: assume yes)
+function offered(k){ return !realTerm() || !!ZAGWEB.sections[k] || k==="INTERN" || k==="ACCTELEC"; }
 function sections(k){
-  if(k==="INTERN") return [{sec:"—",days:"",s:0,e:0,flex:1}];
+  if(realTerm()){
+    if(k==="INTERN"||k==="ACCTELEC") return [{sec:"—",days:"",s:0,e:0,flex:1,meets:[],note:"See Zagweb"}];
+    const list=ZAGWEB.sections[k]||[];
+    return list.map(([sec,crn,prof,meets,enr,max])=>{
+      const ms=meets.map(([days,s,e])=>({days,s,e}));
+      const full=max>0&&enr>=max;
+      return ms.length
+        ? {sec,crn,prof,meets:ms,days:ms[0].days,s:ms[0].s,e:ms[0].e,enr,max,full,real:1}
+        : {sec,crn,prof,meets:[],days:"",s:0,e:0,enr,max,full,real:1,flex:1,note:"Online / arranged"};
+    }).sort((a,b)=>a.full-b.full); // open sections first
+  }
+  if(k==="INTERN") return [{sec:"—",days:"",s:0,e:0,flex:1,meets:[]}];
   const h=hash(k); const n=k.startsWith("ACCT26")||k.startsWith("ECON20")||k==="BUSN230"||k==="BMIS235"||k==="BUSN283"?6:(C[k].up&&!["BFIN320","MGMT350","MKTG310","OPER340"].includes(k)?4:5);
   // Alternate between MWF and TR/MW meeting patterns so every class has both kinds
   const mwf=PATTERNS.filter(p=>p[0]==="MWF"), tr=PATTERNS.filter(p=>p[0]!=="MWF");
@@ -398,7 +420,7 @@ function sections(k){
     const pool=(out.length+(h&1))%2?tr:mwf;
     const idx=(((h>>>(i%24))^Math.imul(i+1,2654435761))>>>0)%pool.length;
     const p=pool[idx]; if(usedIdx.has(p))continue; usedIdx.add(p);
-    out.push({sec:"",days:p[0],s:p[1],e:p[2]});
+    out.push({sec:"",days:p[0],s:p[1],e:p[2],meets:[{days:p[0],s:p[1],e:p[2]}]});
   }
   out.sort((a,b)=>b.days.length-a.days.length||a.s-b.s).forEach((x,i)=>x.sec=String(i+1).padStart(2,"0"));
   return out;
@@ -406,14 +428,13 @@ function sections(k){
 const DAYMAP={M:"M",T:"T",W:"W",R:"R",F:"F"};
 function fits(sec,cons){
   if(sec.flex) return true;
-  if(sec.s<cons.earliest||sec.e>cons.latest) return false;
-  return ![...sec.days].some(d=>cons.off.has(d));
+  return sec.meets.every(m=>m.s>=cons.earliest && m.e<=cons.latest && ![...m.days].some(d=>cons.off.has(d)));
 }
 function clash(a,b){
   if(a.flex||b.flex) return false;
-  if(![...a.days].some(d=>b.days.includes(d))) return false;
-  return a.s<b.e && b.s<a.e;
+  return a.meets.some(x=>b.meets.some(y=>[...x.days].some(d=>y.days.includes(d)) && x.s<y.e && y.s<x.e));
 }
+const meetText=sec=>sec.flex?(sec.note||"Arranged"):sec.meets.map(m=>`${m.days} ${fmt(m.s)}–${fmt(m.e)}`).join(", ");
 function fmt(m){const h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM";return `${((h+11)%12)+1}:${String(mm).padStart(2,"0")} ${ap}`;}
 
 /* ---------- planning ---------- */
@@ -422,7 +443,7 @@ function candidates(slots,filled,set,standing,usedOpts){
   const neededCodes=[...new Set(open.flatMap(s=>s.opts))].filter(k=>!set.has(k));
   const out=[];
   for(const s of open){
-    const opts=s.opts.filter(o=>!set.has(o)&&!usedOpts.has(o)&&eligible(o,set,standing));
+    const opts=s.opts.filter(o=>!set.has(o)&&!usedOpts.has(o)&&eligible(o,set,standing)&&offered(o));
     if(!opts.length) continue;
     // For choice slots, rank options; keep the best few as alternatives
     const ranked=opts.map(o=>({o,p:priority(s,o,neededCodes)})).sort((a,b)=>b.p-a.p);
@@ -505,6 +526,7 @@ function roadmap(slots,taken,standing,termIdx,load){
   for(let i=0;i<10;i++){
     const open=slots.filter(s=>filled[s.id]===undefined);
     if(!open.length) break;
+    PLAN_TERM=t; // real offerings for the posted term; other terms assume offered
     const cands=candidates(slots,filled,set,st,used);
     // Raise the load above the student's choice only when needed to finish on time
     const termsLeft=Math.max(1,gradIdx-t+1);
@@ -516,6 +538,7 @@ function roadmap(slots,taken,standing,termIdx,load){
     t++; if(t%2===0) st=Math.min(3,st+1); // standing advances each fall
     if(sems.length>=2 && sems.slice(-2).every(s=>!s.courses.length) && st>=3) break;
   }
+  PLAN_TERM=termIdx;
   const left=slots.filter(s=>filled[s.id]===undefined);
   return {sems,left};
 }
@@ -535,9 +558,9 @@ function initInputs(){
   const saved=restore();
   if(saved){
     $("#program").value=saved.p||"FIN"; $("#term").value=saved.t||"1"; $("#standing").value=saved.s||"1";
-    $("#earliest").value=saved.e||"480"; $("#latest").value=saved.l||"1080"; $("#load").value=saved.load||"3";
+    $("#earliest").value=saved.e||"480"; $("#latest").value=saved.l||"1320"; $("#load").value=saved.load||"3";
     (saved.off||[]).forEach(d=>{const i=document.querySelector(`#daysOff input[value="${d}"]`);if(i)i.checked=true;});
-    (saved.taken||[]).forEach(k=>C[k]&&state.taken.add(k));
+    (saved.taken||[]).map(k=>ALIAS[k]||k).forEach(k=>C[k]&&state.taken.add(k));
   }
   renderTaken();
   $("#program").addEventListener("change",()=>{renderTaken();store();});
@@ -573,6 +596,7 @@ let lastPlans=[];
 function run(){
   const pk=$("#program").value, slots=slotsFor(pk);
   const standing=+$("#standing").value, termIdx=+$("#term").value, load=+$("#load").value;
+  PLAN_TERM=termIdx;
   const cons={earliest:+$("#earliest").value,latest:+$("#latest").value,off:new Set([...document.querySelectorAll("#daysOff input:checked")].map(i=>i.value))};
   const set=new Set(state.taken);
   const {filled,used}=assign(slots,set);
@@ -594,6 +618,7 @@ function run(){
   const openSlots=slots.filter(s=>filled[s.id]===undefined);
   const candSlotIds=new Set(cands.map(c=>c.slot.id));
   const later=openSlots.filter(s=>!candSlotIds.has(s.id));
+  const notOffered=realTerm()?[...new Set(later.flatMap(s=>s.opts).filter(o=>!set.has(o)&&eligible(o,set,standing)&&!offered(o)))]:[];
 
   const neededCodes=[...new Set(openSlots.flatMap(s=>s.opts))].filter(k=>!set.has(k));
   const consider=cands.slice(0,9).map(c=>{
@@ -619,14 +644,15 @@ function run(){
     <div class="res-h"><h2>Classes to consider for ${termName(termIdx)}</h2><span class="sub">Ranked by what keeps you on track</span></div>
     ${consider?`<div class="consider">${consider}</div>`:`<p>${openSlots.length?"Nothing new opens up for you this term. Use it for University Core classes and electives.":"🎉 You've finished every business requirement ZagPlan tracks."}</p>`}
     ${later.length?`<p class="later"><b>Coming later</b> (prerequisites or class standing needed first): ${later.slice(0,12).map(s=>s.opts.length===1?code(s.opts[0]):s.label).join(" · ")}${later.length>12?" …":""}</p>`:""}
+    ${notOffered.length?`<p class="later"><b>Not offered in ${ZAGWEB.term}</b> (you're eligible, but there's no section this term): ${notOffered.map(code).join(" · ")}</p>`:""}
   </div>
 
   <div class="card">
-    <div class="res-h"><h2>Sample registration plans</h2><span class="sub">${plans.length?planLoad:load} business classes · fits your time constraints</span></div>
+    <div class="res-h"><h2>${realTerm()?"Registration plans":"Sample registration plans"}</h2><span class="sub">${plans.length?planLoad:load} business classes · fits your time constraints${realTerm()?` · real ${ZAGWEB.term} sections`:""}</span></div>
     ${reduced?`<p class="warnbox" style="margin:0 0 12px">${load} business classes don't fit in your open hours without a time conflict, so these plans use ${planLoad}.${blocked.length?` Classes with no section in your open hours: <b>${blocked.map(code).join(", ")}</b>.`:""} Open up more time to fit more.</p>`:""}
     ${plans.length?`<div class="plans-tabs" role="tablist">${tabs}</div><div id="planView"></div>
     <div class="actions" style="margin-top:12px"><button id="copyPlan">Copy this plan</button><button onclick="window.print()">Print</button></div>
-    <p class="note">Section numbers and times are samples so you can practice planning. Look up the real sections for these classes in Zagweb before you register.</p>`
+    <p class="note">${realTerm()?`Real ${ZAGWEB.term} sections, professors and CRNs from Zagweb's public class search, as of ${ZAGWEB.asOf}. Seats change daily, so check them in Zagweb before you register. Plans prefer open sections; "Full" sections may have a waitlist.`:`Real sections are posted for ${ZAGWEB.term} only, so these ${termName(termIdx)} times are samples. Check Zagweb once that term's schedule is out.`}</p>`
     : cands.length?`<div class="warnbox">No conflict-free schedule fits your time constraints.${blocked.length?` These classes have no section in your open hours: <b>${blocked.map(code).join(", ")}</b>.`:""} Try opening up an earlier start, a later finish or one more day.</div>`
     :`<p>No business classes are available to plan this term. Fill your schedule with University Core and electives.</p>`}
   </div>
@@ -654,12 +680,15 @@ function run(){
 function planHTML(plan,cons){
   const cr=plan.rows.reduce((a,r)=>a+C[r.k].cr,0);
   const timed=plan.rows.filter(r=>!r.sec.flex);
-  const first=timed.length?Math.min(...timed.map(r=>r.sec.s)):0, last=timed.length?Math.max(...timed.map(r=>r.sec.e)):0;
-  const daysUsed=new Set(timed.flatMap(r=>[...r.sec.days]));
+  const allMeets=timed.flatMap(r=>r.sec.meets);
+  const first=allMeets.length?Math.min(...allMeets.map(m=>m.s)):0, last=allMeets.length?Math.max(...allMeets.map(m=>m.e)):0;
+  const daysUsed=new Set(allMeets.flatMap(m=>[...m.days]));
+  const real=plan.rows.some(r=>r.sec.real);
+  const seats=sec=>sec.max?`${sec.enr}/${sec.max}${sec.full?' <span class="tag req">Full</span>':' <span class="tag unl">Open</span>'}`:"—";
   const free=["M","T","W","R","F"].filter(d=>!daysUsed.has(d)).map(d=>({M:"Mon",T:"Tue",W:"Wed",R:"Thu",F:"Fri"}[d]));
-  const rows=plan.rows.map((r,i)=>`<tr><td><span class="sw" style="background:${COLORS[i%6]}"></span><b>${code(r.k)}</b></td><td>${C[r.k].t}${r.slot.label!==C[r.k].t?`<div style="font-size:12px;color:var(--muted)">${r.slot.label}</div>`:""}</td><td>${r.sec.sec}</td><td>${r.sec.flex?"Arranged":`${r.sec.days} ${fmt(r.sec.s)}–${fmt(r.sec.e)}`}</td><td>${C[r.k].cr}</td></tr>`).join("");
-  // calendar 8am-6pm
-  const S0=480,S1=1080,H=34; // px per hour
+  const rows=plan.rows.map((r,i)=>`<tr><td><span class="sw" style="background:${COLORS[i%6]}"></span><b>${code(r.k)}</b></td><td>${C[r.k].t}${r.slot.label!==C[r.k].t?`<div style="font-size:12px;color:var(--muted)">${r.slot.label}</div>`:""}</td><td>${r.sec.sec}${r.sec.crn?`<div style="font-size:12px;color:var(--muted)">CRN ${r.sec.crn}</div>`:""}</td><td>${meetText(r.sec)}</td>${real?`<td>${r.sec.prof||"—"}</td><td style="white-space:nowrap">${seats(r.sec)}</td>`:""}<td>${C[r.k].cr}</td></tr>`).join("");
+  // calendar from 8 AM to 6 PM, longer if a class runs into the evening
+  const S0=480,S1=Math.max(1080,Math.ceil(last/60)*60),H=34; // px per hour
   const px=m=>(m-S0)/60*H;
   const hours=[];for(let m=S0;m<=S1;m+=60)hours.push(m);
   const col=d=>{
@@ -670,16 +699,16 @@ function planHTML(plan,cons){
       if(cons.earliest>S0) h+=`<div class="off" style="top:0;height:${px(cons.earliest)}px"></div>`;
       if(cons.latest<S1) h+=`<div class="off" style="top:${px(cons.latest)}px;height:${px(S1)-px(cons.latest)}px"></div>`;
     }
-    plan.rows.forEach((r,i)=>{ if(!r.sec.flex&&r.sec.days.includes(d)) h+=`<div class="blk" style="top:${px(r.sec.s)}px;height:${px(r.sec.e)-px(r.sec.s)}px;background:${COLORS[i%6]}"><b>${code(r.k)}</b>${fmt(r.sec.s).replace(" ","")}</div>`;});
+    plan.rows.forEach((r,i)=>{ if(!r.sec.flex) r.sec.meets.forEach(m=>{ if(m.days.includes(d)) h+=`<div class="blk" style="top:${px(m.s)}px;height:${px(m.e)-px(m.s)}px;background:${COLORS[i%6]}" title="${code(r.k)} · ${r.sec.prof||""}"><b>${code(r.k)}</b>${fmt(m.s).replace(" ","")}</div>`;});});
     return h+"</div>";
   };
   const times=`<div class="times" style="height:${px(S1)}px">${hours.map(m=>`<div class="tl" style="top:${px(m)}px">${fmt(m).replace(":00","").replace(" ","")}</div>`).join("")}</div>`;
   return `<div class="plan-meta"><span><b>${cr}</b> business credits</span>${plan.alt?`<span>Same classes, different times</span>`:""}${timed.length?`<span>Classes <b>${fmt(first)} – ${fmt(last)}</b></span>`:""}<span>Free days: <b>${free.length?free.join(", "):"none"}</b></span></div>
-  <div style="overflow-x:auto"><table><thead><tr><th>Course</th><th>Name</th><th>Sec</th><th>Days / time</th><th>Cr</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Course</th><th>Name</th><th>Sec</th><th>Days / time</th>${real?"<th>Professor</th><th>Seats</th>":""}<th>Cr</th></tr></thead><tbody>${rows}</tbody></table></div>
   <div class="cal"><div class="hd"></div>${["Mon","Tue","Wed","Thu","Fri"].map(d=>`<div class="hd">${d}</div>`).join("")}${times}${["M","T","W","R","F"].map(col).join("")}</div>`;
 }
 function copyPlan(plan,i){
-  const txt=`ZagPlan · Plan ${"ABC"[i]} (${termName(+$("#term").value)})\n`+plan.rows.map(r=>`${code(r.k)}  ${C[r.k].t}  ·  Sec ${r.sec.sec}  ·  ${r.sec.flex?"Arranged":r.sec.days+" "+fmt(r.sec.s)+"-"+fmt(r.sec.e)}  ·  ${C[r.k].cr} cr`).join("\n");
+  const txt=`ZagPlan · Plan ${"ABC"[i]} (${termName(+$("#term").value)})\n`+plan.rows.map(r=>`${code(r.k)}-${r.sec.sec}${r.sec.crn?`  (CRN ${r.sec.crn})`:""}  ${C[r.k].t}  ·  ${meetText(r.sec)}${r.sec.prof?`  ·  ${r.sec.prof}`:""}  ·  ${C[r.k].cr} cr`).join("\n");
   const b=$("#copyPlan");
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Copied ✓";setTimeout(()=>b.textContent="Copy this plan",1500);}).catch(()=>{prompt("Copy your plan:",txt);});
 }
