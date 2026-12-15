@@ -13,7 +13,8 @@ Majors supported: Accounting, Finance, Marketing, Management and Business Manage
 
 ```
 public/
-  index.html        Page layout
+  index.html        Home page
+  planner.html      Planner page
   css/styles.css    Styling (includes print styles)
   js/catalog.js     Course catalog: courses, prerequisites, sections, requirements
   js/planner.js     Planning engine (no DOM; runs in the browser or Node)
@@ -21,7 +22,7 @@ public/
 wrangler.jsonc      Cloudflare Workers static-site config
 ```
 
-The site is plain HTML, CSS and JavaScript with no build step. To run it locally, open `public/index.html` in a browser, or serve the folder:
+The site is plain HTML, CSS and JavaScript with no build step. To run it locally, open `public/index.html` (home page) or `public/planner.html` (the planner) in a browser, or serve the folder:
 
 ```bash
 npx serve public
