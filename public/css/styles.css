@@ -205,3 +205,31 @@ a.brand { color: inherit; text-decoration: none; }
 .how-steps h3 { font-size: 1.05rem; margin: 10px 0 6px; }
 .how-steps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .home + .site-footer { text-align: center; }
+
+/* ---------- Requirement checklists ---------- */
+.course-list { max-height: 380px; }
+.list-section { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--navy); margin: 14px 0 2px; }
+.list-section:first-child { margin-top: 6px; }
+.course-group h4, .course-group > summary { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin: 8px 0 2px; }
+.course-group.big > summary { cursor: pointer; color: var(--navy-2); }
+.course-check { grid-template-columns: auto 78px 1fr; }
+.sub-head { font-size: 0.9rem; margin: 16px 0 4px; }
+.core-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 0.85rem; }
+@media (max-width: 420px) { .core-list { grid-template-columns: 1fr; } }
+.core-check { display: flex; gap: 6px; align-items: baseline; padding: 2px 0; cursor: pointer; }
+.core-check.auto { color: var(--muted); cursor: default; }
+.core-auto { font-size: 0.72rem; color: var(--good); white-space: nowrap; }
+.credit-field { margin-top: 14px; }
+.standing { font-size: 0.88rem; background: var(--bg); border-radius: 8px; padding: 8px 10px; margin: 0; }
+
+/* ---------- Results additions ---------- */
+.progress-row.complete .bar-fill { background: linear-gradient(90deg, #1f7a4d, #2f9e68); }
+.progress-details { margin-top: 10px; font-size: 0.9rem; }
+.progress-details > summary { cursor: pointer; font-weight: 600; color: var(--navy-2); }
+.group-note { font-size: 0.8rem; color: var(--muted); margin: -4px 0 8px; }
+.open-group { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.open-group h3 { font-size: 0.95rem; margin-bottom: 6px; }
+.chip-good { background: #e5f4ec; color: var(--good); }
+.chip-option { background: #f3f6fb; color: var(--ink); border: 1px solid var(--line); }
+.filler-row td { color: var(--muted); background: #fafbfc; }
+.sem li.filler { color: var(--muted); font-style: italic; }

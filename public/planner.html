@@ -29,10 +29,14 @@
     <!-- ===== Inputs ===== -->
     <form id="plannerForm" class="panel inputs" novalidate>
       <section class="step">
-        <h2><span class="step-num">1</span> Your major</h2>
+        <h2><span class="step-num">1</span> Your program</h2>
         <label class="field">
-          <span>Field of study</span>
+          <span>Major</span>
           <select id="major" required></select>
+        </label>
+        <label class="field" id="concField">
+          <span>Concentration</span>
+          <select id="conc"></select>
         </label>
       </section>
 
@@ -40,11 +44,21 @@
         <h2><span class="step-num">2</span> Classes you've completed</h2>
         <p class="hint">Check everything you've passed or are finishing this term. Checking a course also checks its prerequisites.</p>
         <div class="course-tools">
-          <input type="search" id="courseSearch" placeholder="Search, e.g. ACCT or Marketing" aria-label="Search courses">
+          <input type="search" id="courseSearch" placeholder="Search, e.g. ACCT or Finance" aria-label="Search courses">
           <button type="button" class="btn-link" id="clearCourses">Clear all</button>
         </div>
         <p class="count" id="completedCount">0 courses selected</p>
         <div id="courseList" class="course-list"></div>
+
+        <h3 class="sub-head">General education core</h3>
+        <p class="hint">Check the core areas you've completed. Some business courses count automatically.</p>
+        <div id="coreList" class="core-list"></div>
+
+        <label class="field credit-field">
+          <span>Other credits (AP, transfer, non-business electives)</span>
+          <input type="number" id="otherCredits" min="0" max="120" value="0">
+        </label>
+        <p class="standing" id="standingOut"></p>
       </section>
 
       <section class="step">
@@ -63,8 +77,12 @@
           </label>
         </div>
         <label class="field">
-          <span>Max business credits this semester: <strong id="creditsOut">15</strong></span>
-          <input type="range" id="maxCredits" min="3" max="18" step="3" value="15">
+          <span>Total credits this semester: <strong id="totalOut">15</strong></span>
+          <input type="range" id="totalCredits" min="12" max="18" step="1" value="15">
+        </label>
+        <label class="field">
+          <span>Max business credits: <strong id="busOut">12</strong></span>
+          <input type="range" id="maxBusiness" min="3" max="18" step="1" value="12">
         </label>
         <fieldset class="field">
           <legend>Days you <em>can't</em> be on campus</legend>
@@ -96,7 +114,7 @@
         <h2>Your plan will appear here</h2>
         <p>Pick your major, check off the classes you've taken, set your schedule limits, then click <strong>Build my plan</strong>. You'll get:</p>
         <ul>
-          <li><strong>Degree progress</strong>: what's done and what's left</li>
+          <li><strong>Degree progress</strong>: business requirements, general education core and credits toward graduation</li>
           <li><strong>Classes to consider</strong>: what you can take next and why</li>
           <li><strong>Sample schedules</strong>: no time conflicts, ready to register</li>
           <li><strong>Graduation roadmap</strong>: a semester-by-semester path to finish</li>
@@ -107,7 +125,7 @@
   </main>
 
   <footer class="wrap site-footer">
-    <p>Sample catalog data for demonstration. Always confirm requirements and section times with your advisor and the official course schedule before registering.</p>
+    <p>Requirements are modeled on a real business school catalog; section times are samples. Always confirm requirements and times with your advisor and the official schedule before registering.</p>
     <p>&copy; 2026 Ryan Bissett · BMIS Final Project</p>
   </footer>
 
