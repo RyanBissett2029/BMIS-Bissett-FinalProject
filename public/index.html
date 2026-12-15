@@ -1,114 +1,687 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course Compass: Registration Planner for Business Students</title>
-  <meta name="description" content="Enter your completed classes and business major to get recommended courses and conflict-free sample schedules.">
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZagPlan · Registration Planner for Business Students</title>
+<meta name="description" content="Enter the classes you've taken and your concentration. Get the classes to take next and sample registration plans that fit your schedule.">
+<style>
+:root{
+  --navy:#0d2240; --navy2:#1b3a66; --ink:#1c2430; --muted:#5d6878; --line:#dde3ea;
+  --bg:#f4f6f9; --card:#fff; --accent:#c8102e; --accent-soft:#fde8eb;
+  --ok:#1f7a4d; --ok-soft:#e3f3ea; --warn:#9a5b00; --warn-soft:#fff3dc;
+  --c1:#2f6fb3; --c2:#c8102e; --c3:#1f7a4d; --c4:#8a4fbf; --c5:#d17a00; --c6:#0f8a8a;
+  --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy2)}
+header.top{background:var(--navy);color:#fff;padding:28px 20px 72px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px;font-size:20px}
+.brand .dot{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font-size:15px}
+header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:22px 0 10px;max-width:760px}
+header.top p{margin:0;max-width:700px;color:#c9d4e4;font-size:16px}
+.problem{margin-top:18px;background:rgba(255,255,255,.08);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;max-width:780px;color:#e6ecf5;font-size:14.5px}
+.problem b{color:#fff}
+main{margin-top:-48px;padding-bottom:60px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 3px rgba(13,34,64,.08),0 6px 24px rgba(13,34,64,.06);padding:20px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.step h2{font-size:16px;margin:0}
+.section+.section{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+select,input[type=text],textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--navy2);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.group{margin-top:12px}
+.group h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy2);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.group h3 button{font-size:11.5px;text-transform:none;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;cursor:pointer;user-select:none;background:#fff;transition:.12s}
+.chip span:hover{border-color:var(--navy2)}
+.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+.days{display:flex;gap:6px}
+.days .chip span{width:40px;text-align:center}
+.days .chip input:checked+span{background:var(--accent);border-color:var(--accent)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:6px 10px;color:var(--ink)}
+button.link{border:none;background:none;color:var(--navy2);padding:0;text-decoration:underline}
+button.primary{width:100%;margin-top:20px;background:var(--accent);color:#fff;border:none;padding:13px;font-weight:700;font-size:16px}
+button.primary:hover{filter:brightness(1.07)}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .big{font-size:42px}
+.results>*+*{margin-top:20px}
+.res-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.res-h h2{margin:0;font-size:20px}
+.res-h .sub{color:var(--muted);font-size:13.5px}
+.progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pbox{border:1px solid var(--line);border-radius:10px;padding:12px}
+.pbox .t{font-size:12.5px;color:var(--muted);font-weight:600}
+.pbox .v{font-size:22px;font-weight:800;margin:2px 0 6px}
+.bar{height:8px;background:#e9edf2;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy2);border-radius:99px}
+.consider{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cc{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.cc .code{font-weight:800;color:var(--navy)}
+.cc .name{font-size:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eef2f7;color:var(--navy2);margin-right:4px}
+.tag.req{background:var(--accent-soft);color:var(--accent)}
+.tag.unl{background:var(--ok-soft);color:var(--ok)}
+.tag.gate{background:var(--warn-soft);color:var(--warn)}
+.cc .why{font-size:12.5px;color:var(--muted)}
+.later{margin-top:14px;font-size:13px;color:var(--muted)}
+.later b{color:var(--ink)}
+.plans-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.plans-tabs button{padding:8px 14px;font-weight:600}
+.plans-tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.plan-meta b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:48px repeat(5,1fr);margin-top:16px;padding-bottom:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:11.5px}
+.cal .hd{background:#f7f9fb;text-align:center;font-weight:700;padding:6px 0;border-bottom:1px solid var(--line);color:var(--navy2)}
+.cal .times{position:relative;border-right:1px solid var(--line)}
+.cal .col{position:relative;border-left:1px solid #eef1f5}
+.cal .hr{position:absolute;left:0;right:0;border-top:1px dashed #edf0f4}
+.cal .tl{position:absolute;right:6px;transform:translateY(-50%);color:var(--muted);font-size:10.5px}
+.cal .blk{position:absolute;left:3px;right:3px;border-radius:6px;color:#fff;padding:3px 5px;overflow:hidden;line-height:1.25;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.cal .blk b{display:block;font-size:11.5px}
+.cal .off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,#f6f7f9,#f6f7f9 6px,#eceff3 6px,#eceff3 12px)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.warnbox{background:var(--warn-soft);color:#6b4100;border-radius:10px;padding:12px 14px;font-size:13.5px}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sem{border:1px solid var(--line);border-radius:10px;padding:12px}
+.sem h4{margin:0 0 6px;font-size:14px;color:var(--navy)}
+.sem h4 span{font-weight:500;color:var(--muted);font-size:12px}
+.sem ul{margin:0;padding-left:16px;font-size:13px}
+.sem li{margin:2px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 20px 40px}
+@media print{header.top,.grid>aside,.plans-tabs,.actions,footer{display:none}.grid{display:block}main{margin:0}.card{box-shadow:none}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">CC</span>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><div class="dot">Z</div> ZagPlan</div>
+    <h1>Your next semester, planned in under a minute.</h1>
+    <p>Check off the classes you've finished, pick your concentration and block the times you can't do class. ZagPlan shows what to take next and builds schedules with no time conflicts.</p>
+    <div class="problem"><b>The problem:</b> Making a registration plan every semester that fits your degree requirements and your time constraints is tedious and slow. ZagPlan does that work for business students, using the BBA degree requirements from the Gonzaga catalog.</div>
+  </div>
+</header>
+
+<main>
+<div class="wrap grid">
+  <aside class="card" id="inputs">
+    <div class="section">
+      <div class="step"><div class="n">1</div><h2>Your program</h2></div>
+      <label class="f" for="program">Major / concentration</label>
+      <select id="program"></select>
+      <div class="row2">
         <div>
-          <h1>Course Compass</h1>
-          <p class="tagline">Registration planning for business students, done in seconds.</p>
+          <label class="f" for="term">Planning for</label>
+          <select id="term"></select>
+        </div>
+        <div>
+          <label class="f" for="standing">Your year that term</label>
+          <select id="standing">
+            <option value="0">First year</option>
+            <option value="1" selected>Sophomore</option>
+            <option value="2">Junior</option>
+            <option value="3">Senior</option>
+          </select>
         </div>
       </div>
-      <span class="catalog-name" id="catalogName"></span>
     </div>
-  </header>
 
-  <main class="wrap layout">
-    <!-- ===== Inputs ===== -->
-    <form id="plannerForm" class="panel inputs" novalidate>
-      <section class="step">
-        <h2><span class="step-num">1</span> Your major</h2>
-        <label class="field">
-          <span>Field of study</span>
-          <select id="major" required></select>
-        </label>
-      </section>
+    <div class="section">
+      <div class="step"><div class="n">2</div><h2>Classes you've taken</h2></div>
+      <p class="hint" style="margin-top:0">Tap every class you've completed or are taking now. Or paste course numbers from your transcript:</p>
+      <input type="text" id="paste" placeholder="e.g. ACCT 260, ECON 201, BMIS 235">
+      <div id="takenGroups"></div>
+    </div>
 
-      <section class="step">
-        <h2><span class="step-num">2</span> Classes you've completed</h2>
-        <p class="hint">Check everything you've passed or are finishing this term. Checking a course also checks its prerequisites.</p>
-        <div class="course-tools">
-          <input type="search" id="courseSearch" placeholder="Search, e.g. ACCT or Marketing" aria-label="Search courses">
-          <button type="button" class="btn-link" id="clearCourses">Clear all</button>
+    <div class="section">
+      <div class="step"><div class="n">3</div><h2>Your time constraints</h2></div>
+      <div class="row2">
+        <div>
+          <label class="f" for="earliest">No class before</label>
+          <select id="earliest">
+            <option value="480">8:00 AM (any)</option>
+            <option value="540">9:00 AM</option>
+            <option value="600">10:00 AM</option>
+            <option value="660">11:00 AM</option>
+          </select>
         </div>
-        <p class="count" id="completedCount">0 courses selected</p>
-        <div id="courseList" class="course-list"></div>
-      </section>
-
-      <section class="step">
-        <h2><span class="step-num">3</span> Semester &amp; time constraints</h2>
-        <div class="row">
-          <label class="field">
-            <span>Planning for</span>
-            <select id="season">
-              <option>Fall</option>
-              <option>Spring</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Year</span>
-            <input type="number" id="year" min="2024" max="2040">
-          </label>
+        <div>
+          <label class="f" for="latest">Done by</label>
+          <select id="latest">
+            <option value="1080">6:00 PM (any)</option>
+            <option value="1020">5:00 PM</option>
+            <option value="960">4:00 PM</option>
+            <option value="900">3:00 PM</option>
+            <option value="840">2:00 PM</option>
+          </select>
         </div>
-        <label class="field">
-          <span>Max business credits this semester: <strong id="creditsOut">15</strong></span>
-          <input type="range" id="maxCredits" min="3" max="18" step="3" value="15">
-        </label>
-        <fieldset class="field">
-          <legend>Days you <em>can't</em> be on campus</legend>
-          <div class="day-toggles" id="daysOff"></div>
-        </fieldset>
-        <div class="row">
-          <label class="field">
-            <span>No classes before</span>
-            <select id="earliest"></select>
-          </label>
-          <label class="field">
-            <span>No classes after</span>
-            <select id="latest"></select>
-          </label>
-        </div>
-        <fieldset class="field">
-          <legend>Other busy times (work, practice, etc.)</legend>
-          <div id="busyList" class="busy-list"></div>
-          <button type="button" class="btn-link" id="addBusy">+ Add a busy time</button>
-        </fieldset>
-      </section>
-
-      <button type="submit" class="btn-primary">Build my plan</button>
-    </form>
-
-    <!-- ===== Results ===== -->
-    <section class="results" id="results" aria-live="polite">
-      <div class="panel empty-state" id="emptyState">
-        <h2>Your plan will appear here</h2>
-        <p>Pick your major, check off the classes you've taken, set your schedule limits, then click <strong>Build my plan</strong>. You'll get:</p>
-        <ul>
-          <li><strong>Degree progress</strong>: what's done and what's left</li>
-          <li><strong>Classes to consider</strong>: what you can take next and why</li>
-          <li><strong>Sample schedules</strong>: no time conflicts, ready to register</li>
-          <li><strong>Graduation roadmap</strong>: a semester-by-semester path to finish</li>
-        </ul>
       </div>
-      <div id="output" hidden></div>
-    </section>
-  </main>
+      <label class="f">Days you want free</label>
+      <div class="days" id="daysOff"></div>
+      <label class="f" for="load">Business classes this term</label>
+      <select id="load">
+        <option value="2">2 classes</option>
+        <option value="3" selected>3 classes</option>
+        <option value="4">4 classes</option>
+        <option value="5">5 classes</option>
+      </select>
+      <p class="hint">The rest of a full 15–16 credit load is University Core and electives.</p>
+    </div>
 
-  <footer class="wrap site-footer">
-    <p>Sample catalog data for demonstration. Always confirm requirements and section times with your advisor and the official course schedule before registering.</p>
-    <p>BMIS Final Project, Ryan Bissett</p>
-  </footer>
+    <button class="primary" id="go">Build my plans →</button>
+  </aside>
 
-  <script src="js/catalog.js"></script>
-  <script src="js/planner.js"></script>
-  <script src="js/app.js"></script>
+  <section class="results" id="results">
+    <div class="card empty">
+      <div class="big">🗓️</div>
+      <h2 style="color:var(--ink);margin:6px 0">Your plans will show up here</h2>
+      <p>Fill in the three steps and press <b>Build my plans</b>.</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p style="margin:0 0 6px;color:var(--ink);font-weight:600">&copy; 2026 Ryan Bissett · BMIS Final Project</p>
+  ZagPlan is a student project for BMIS 235 and is not an official Gonzaga University tool. Requirements come from the Gonzaga undergraduate catalog. Section times are <b>samples</b> for planning practice. Always confirm real sections in Zagweb and check your plan with your advisor.
+</footer>
+
+<script>
+/* ---------- Course data (Gonzaga undergraduate catalog) ----------
+   pre: AND-list of OR-groups. up: needs junior standing + the six lower-division
+   business core classes. sr: senior standing. */
+const C = {
+  MATH114:{t:"Mathematical Analysis for Business",cr:3},
+  MATH148:{t:"Survey of Calculus",cr:3},
+  MATH157:{t:"Calculus & Analytic Geometry I",cr:4},
+  BUSN111:{t:"Business Computing",cr:2},
+  ACCT260:{t:"Principles of Accounting I",cr:3},
+  ACCT261:{t:"Principles of Accounting II",cr:3,pre:[["ACCT260"]]},
+  ECON201:{t:"Microeconomics",cr:3},
+  ECON202:{t:"Macroeconomics",cr:3},
+  BUSN230:{t:"Business Statistics",cr:3},
+  MATH321:{t:"Statistics for Experimentalists",cr:3},
+  BMIS235:{t:"Management Information Systems",cr:3},
+  BUSN283:{t:"Business Law",cr:3},
+  BFIN320:{t:"Principles of Finance",cr:3,up:1},
+  MGMT350:{t:"Principles of Management",cr:3,up:1},
+  MKTG310:{t:"Principles of Marketing",cr:3,up:1},
+  OPER340:{t:"Operations Management",cr:3,up:1},
+  BUSN480:{t:"Senior Seminar in Business Ethics",cr:3,up:1,sr:1},
+  BUSN481:{t:"Strategic Management",cr:3,up:1,sr:1,pre:[["BFIN320"],["MGMT350"],["MKTG310"],["OPER340"]]},
+  // Finance
+  BFIN322:{t:"Intermediate Finance",cr:3,up:1,pre:[["BFIN320"]]},
+  BFIN367:{t:"Financial Reporting & Analysis",cr:3,up:1,pre:[["BFIN320"]]},
+  BFIN422:{t:"Investment Analysis",cr:3,up:1,pre:[["BFIN322"]]},
+  BFIN423:{t:"Financial Management Cases",cr:3,up:1,pre:[["BFIN322"]]},
+  BFIN324:{t:"Financial Modeling",cr:3,up:1,pre:[["BFIN320"]]},
+  BFIN325:{t:"Financial Institutions",cr:3,up:1,pre:[["BFIN320"]]},
+  BFIN327:{t:"International Finance",cr:3,up:1,pre:[["BFIN320"]]},
+  BFIN424:{t:"Real Estate Principles",cr:3,up:1,pre:[["BFIN320"]]},
+  BFIN426:{t:"Mergers & Acquisitions",cr:3,up:1,pre:[["BFIN320"]]},
+  // Marketing
+  MKTG315:{t:"Consumer Behavior",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG330:{t:"Marketing Research",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG402:{t:"Marketing Communications",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG419:{t:"Marketing Strategy",cr:3,up:1,pre:[["MKTG315"],["MKTG330"]]},
+  MKTG318:{t:"Social Media Marketing",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG410:{t:"Digital Marketing",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG415:{t:"New Product Development",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG417:{t:"International Marketing",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG418:{t:"Personal Selling",cr:3,up:1,pre:[["MKTG310"]]},
+  MKTG420:{t:"Data Visualization",cr:3,up:1,pre:[["MKTG310"]]},
+  // MIS / Analytics
+  BMIS331:{t:"Problem Solving & Programming Techniques",cr:3,up:1,pre:[["BMIS235"]]},
+  BMIS342:{t:"Data Analytics for Business",cr:3,up:1,pre:[["BMIS331"]]},
+  BMIS441:{t:"Database Management",cr:3,up:1,pre:[["BMIS235"]]},
+  BMIS444:{t:"Information Systems Analysis & Design",cr:3,up:1,pre:[["BMIS331"]]},
+  BMIS445:{t:"Analytics Practicum",cr:3,up:1,pre:[["BMIS235"]]},
+  // Economics
+  ECON301:{t:"Intermediate Microeconomics",cr:3,up:1,pre:[["ECON201"]]},
+  ECON302:{t:"Intermediate Macroeconomics",cr:3,up:1,pre:[["ECON202"]]},
+  ECON351:{t:"Managerial Economics",cr:3,up:1,pre:[["ECON201"]]},
+  ECON352:{t:"Money & Banking",cr:3,up:1,pre:[["ECON202"]]},
+  ECON355:{t:"Regression Analysis",cr:3,up:1,pre:[["BUSN230","MATH321"]]},
+  ECON311:{t:"Global Economic Issues",cr:3,up:1,pre:[["ECON202"]]},
+  ECON321:{t:"International Economics",cr:3,up:1,pre:[["ECON201"]]},
+  ECON320:{t:"Economics of Sports",cr:3,up:1,pre:[["ECON201"]]},
+  ECON322:{t:"Work, Wages & Inequality",cr:3,up:1,pre:[["ECON201"]]},
+  ECON324:{t:"Economics of Environmental Protection",cr:3,up:1,pre:[["ECON201"]]},
+  ECON325:{t:"Public Finance",cr:3,up:1,pre:[["ECON201"]]},
+  ECON330:{t:"Antitrust Policy & Regulation",cr:3,up:1,pre:[["ECON201"]]},
+  ECON334:{t:"Behavioral Economics",cr:3,up:1,pre:[["ECON201"]]},
+  // HR / Management
+  MGMT355:{t:"International Management",cr:3,up:1,pre:[["MGMT350"]]},
+  MGMT400:{t:"Recruitment & Selection",cr:3,up:1,pre:[["MGMT350"]]},
+  MGMT405:{t:"Compensation & Performance Appraisal",cr:3,up:1,pre:[["MGMT350"]]},
+  MGMT410:{t:"Training & Organizational Development",cr:3,up:1,pre:[["MGMT350"]]},
+  MGMT415:{t:"Employment Law",cr:3,up:1,pre:[["MGMT350"]]},
+  // Operations
+  OPER345:{t:"Service Operations",cr:3,up:1,pre:[["OPER340"]]},
+  OPER346:{t:"Project & Process Management",cr:3,up:1,pre:[["OPER340"]]},
+  OPER347:{t:"Lean Thinking",cr:3,up:1,pre:[["OPER340"]]},
+  OPER348:{t:"Quality Management & International Standards",cr:3,up:1,pre:[["OPER340"]]},
+  OPER440:{t:"Global Operations & Supply Chain Mgmt",cr:3,up:1,pre:[["OPER340"]]},
+  // Entrepreneurship
+  BENT490:{t:"Creativity, Innovation & Entrepreneurship",cr:3,up:1},
+  BENT491:{t:"Creating New Ventures",cr:3,up:1,pre:[["BENT490"]]},
+  BENT492:{t:"Technology Entrepreneurship",cr:3,up:1,pre:[["BENT490"]]},
+  BENT493:{t:"Social Entrepreneurship",cr:3,up:1,pre:[["BENT490"]]},
+  // Accounting
+  ACCT311:{t:"Data Analysis for Accountants",cr:3,up:1,pre:[["ACCT261"]]},
+  ACCT360:{t:"Intermediate Financial Accounting I",cr:3,up:1,pre:[["ACCT261"]]},
+  ACCT361:{t:"Intermediate Financial Accounting II",cr:3,up:1,pre:[["ACCT360"]]},
+  ACCT363:{t:"Cost Accounting",cr:3,up:1,pre:[["ACCT261"]]},
+  ACCT365:{t:"Federal Taxation I",cr:3,up:1,pre:[["ACCT261"]]},
+  ACCT464:{t:"Auditing",cr:3,up:1,pre:[["ACCT361"]]},
+  ACCTELEC:{t:"Accounting elective (AIS, Tax II or Advanced Financial)",cr:3,up:1,pre:[["ACCT361"]],code:"ACCT 4xx"},
+  INTERN:{t:"Experiential course (approved business internship)",cr:3,up:1,code:"Internship"},
+};
+const GATE = [["ACCT260"],["ACCT261"],["BUSN230","MATH321"],["BMIS235"],["ECON201"],["ECON202"]];
+const INTL = ["BFIN327","ECON311","ECON321","MKTG417","MGMT355"];
+
+const S = (label,opts,o={}) => ({label,opts:Array.isArray(opts)?opts:[opts],...o});
+const CORE = [
+  S("Math for business",["MATH114","MATH148","MATH157"]),
+  S("Business Computing","BUSN111"),
+  S("Accounting I","ACCT260"), S("Accounting II","ACCT261"),
+  S("Microeconomics","ECON201"), S("Macroeconomics","ECON202"),
+  S("Business Statistics",["BUSN230","MATH321"]),
+  S("Management Information Systems","BMIS235"),
+  S("Business Law","BUSN283"),
+  S("Principles of Finance","BFIN320"), S("Principles of Management","MGMT350"),
+  S("Principles of Marketing","MKTG310"), S("Operations Management","OPER340"),
+  S("Business Ethics","BUSN480"), S("Strategic Management","BUSN481"),
+].map(s=>({...s,area:"core"}));
+
+const ECON_APPLIED=["ECON320","ECON322","ECON324","ECON325","ECON330","ECON334"];
+const PROGRAMS = {
+  FIN:{name:"Business Admin · Finance",conc:[S("Intermediate Finance","BFIN322"),S("Financial Reporting & Analysis","BFIN367"),S("Investment Analysis","BFIN422"),S("Financial Management Cases","BFIN423"),S("Finance elective",["BFIN324","BFIN325","BFIN327","BFIN424","BFIN426"],{elec:1})]},
+  MKTG:{name:"Business Admin · Marketing",conc:[S("Consumer Behavior","MKTG315"),S("Marketing Research","MKTG330"),S("Marketing Communications","MKTG402"),S("Marketing Strategy","MKTG419"),S("Marketing elective",["MKTG318","MKTG410","MKTG415","MKTG417","MKTG418","MKTG420","ECON355"],{elec:1})]},
+  MIS:{name:"Business Admin · Management Information Systems",conc:[S("Programming","BMIS331"),S("Data Analytics","BMIS342"),S("Database Management","BMIS441"),S("Systems Analysis & Design","BMIS444")]},
+  BA:{name:"Business Admin · Business Analytics",conc:[S("Programming","BMIS331"),S("Data Analytics","BMIS342"),S("Regression Analysis","ECON355"),S("Database Management","BMIS441"),S("Analytics Practicum","BMIS445")]},
+  ECON:{name:"Business Admin · Economics",conc:[S("Macro theory",["ECON302","ECON352"]),S("Micro theory",["ECON301","ECON351"]),S("Regression Analysis","ECON355"),S("Applied micro course",ECON_APPLIED,{elec:1}),S("Economics elective",[...ECON_APPLIED,"ECON301","ECON302","ECON351","ECON352","ECON311","ECON321"],{elec:1})]},
+  HRM:{name:"Business Admin · Human Resource Management",conc:[S("Recruitment & Selection","MGMT400"),S("Compensation & Appraisal","MGMT405"),S("Training & Development","MGMT410"),S("Employment Law","MGMT415")]},
+  OSCM:{name:"Business Admin · Operations & Supply Chain",conc:[S("Operations elective 1",["OPER345","OPER346","OPER347","OPER348"],{elec:1}),S("Operations elective 2",["OPER345","OPER346","OPER347","OPER348"],{elec:1}),S("Related elective",["OPER345","OPER346","OPER347","OPER348","MKTG415","BFIN327","BMIS441"],{elec:1}),S("Capstone","OPER440")]},
+  ENTR:{name:"Business Admin · Entrepreneurship & Innovation",intlOnly:1,conc:[S("Creativity & Innovation","BENT490"),S("Creating New Ventures","BENT491"),S("Venture type",["BENT492","BENT493"],{elec:1}),S("Experiential","INTERN")]},
+  ACCT:{name:"Accounting (BBA)",acct:1,conc:[S("Data Analysis for Accountants","ACCT311"),S("Intermediate Financial I","ACCT360"),S("Intermediate Financial II","ACCT361"),S("Cost Accounting","ACCT363"),S("Federal Taxation I","ACCT365"),S("Auditing","ACCT464"),S("Accounting elective","ACCTELEC",{elec:1})]},
+};
+const ALL_UPPER_BUS = Object.keys(C).filter(k=>C[k].up && !C[k].sr && !["INTERN","ACCTELEC"].includes(k) && !/^(ACCT|BENT)/.test(k) &&!["BFIN320","MGMT350","MKTG310","OPER340"].includes(k));
+
+function slotsFor(pk){
+  const p=PROGRAMS[pk];
+  const conc=p.conc.map(s=>({...s,area:"conc"}));
+  const out=[...CORE,...conc];
+  if(!p.acct){
+    const concCodes=new Set(p.conc.flatMap(s=>s.opts));
+    out.push({label:"Broadening course",opts:ALL_UPPER_BUS.filter(c=>!concCodes.has(c)),area:"major",elec:1,broad:1});
+    out.push({label:p.intlOnly?"International course":"International or experiential course",opts:p.intlOnly?INTL:[...INTL,"INTERN"],area:"major",elec:1});
+  }
+  return out.map((s,i)=>({...s,id:i}));
+}
+
+/* ---------- helpers ---------- */
+const code=k=>C[k].code||k.replace(/^([A-Z]+)(\d.*)$/,"$1 $2");
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const has=(set,groups)=>(groups||[]).every(g=>g.some(x=>set.has(x)));
+const gateMet=set=>has(set,GATE);
+function eligible(k,set,standing){
+  const c=C[k];
+  if(c.up && (standing<2 || !gateMet(set))) return false;
+  if(c.sr && standing<3) return false;
+  return has(set,c.pre);
+}
+function assign(slots,taken){
+  // Fill slots with taken classes; tightest slots first so choices aren't wasted.
+  const used=new Set(), filled={};
+  [...slots].sort((a,b)=>a.opts.length-b.opts.length).forEach(s=>{
+    const hit=s.opts.find(o=>taken.has(o)&&!used.has(o));
+    if(hit){used.add(hit);filled[s.id]=hit;}
+  });
+  return {filled,used};
+}
+// How many still-needed classes depend on k (directly or down the chain)
+function unlockCount(k,needed){
+  let n=0; const seen=new Set([k]); let frontier=[k];
+  while(frontier.length){
+    const nx=[];
+    for(const x of needed){ if(seen.has(x))continue; const pre=(C[x].pre||[]).flat(); if(frontier.some(f=>pre.includes(f))){seen.add(x);nx.push(x);n++;} }
+    frontier=nx;
+  }
+  return n;
+}
+function isGateClass(k){return GATE.some(g=>g.includes(k));}
+function priority(slot,k,needed){
+  let p=0;
+  if(isGateClass(k)) p+=100;
+  else if(!C[k].up) p+=70;
+  else if(slot.area==="core") p+=55;
+  else if(slot.area==="conc") p+=50;
+  else p+=25;
+  if(slot.elec) p-=12;
+  p+=unlockCount(k,needed)*9;
+  if(C[k].sr) p-=5;
+  return p;
+}
+
+/* ---------- sample sections (deterministic) ---------- */
+const PATTERNS=[
+  ["MWF",480,530],["MWF",540,590],["MWF",600,650],["MWF",660,710],["MWF",720,770],["MWF",790,840],["MWF",850,900],["MWF",910,960],
+  ["TR",480,555],["TR",565,640],["TR",650,725],["TR",795,870],["TR",880,955],["TR",965,1040],["MW",965,1040]
+];
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function sections(k){
+  if(k==="INTERN") return [{sec:"—",days:"",s:0,e:0,flex:1}];
+  const h=hash(k); const n=k.startsWith("ACCT26")||k.startsWith("ECON20")||k==="BUSN230"||k==="BMIS235"||k==="BUSN283"?6:(C[k].up&&!["BFIN320","MGMT350","MKTG310","OPER340"].includes(k)?4:5);
+  // Alternate between MWF and TR/MW meeting patterns so every class has both kinds
+  const mwf=PATTERNS.filter(p=>p[0]==="MWF"), tr=PATTERNS.filter(p=>p[0]!=="MWF");
+  const out=[],usedIdx=new Set();
+  for(let i=0;out.length<n&&i<60;i++){
+    const pool=(out.length+(h&1))%2?tr:mwf;
+    const idx=(((h>>>(i%24))^Math.imul(i+1,2654435761))>>>0)%pool.length;
+    const p=pool[idx]; if(usedIdx.has(p))continue; usedIdx.add(p);
+    out.push({sec:"",days:p[0],s:p[1],e:p[2]});
+  }
+  out.sort((a,b)=>b.days.length-a.days.length||a.s-b.s).forEach((x,i)=>x.sec=String(i+1).padStart(2,"0"));
+  return out;
+}
+const DAYMAP={M:"M",T:"T",W:"W",R:"R",F:"F"};
+function fits(sec,cons){
+  if(sec.flex) return true;
+  if(sec.s<cons.earliest||sec.e>cons.latest) return false;
+  return ![...sec.days].some(d=>cons.off.has(d));
+}
+function clash(a,b){
+  if(a.flex||b.flex) return false;
+  if(![...a.days].some(d=>b.days.includes(d))) return false;
+  return a.s<b.e && b.s<a.e;
+}
+function fmt(m){const h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM";return `${((h+11)%12)+1}:${String(mm).padStart(2,"0")} ${ap}`;}
+
+/* ---------- planning ---------- */
+function candidates(slots,filled,set,standing,usedOpts){
+  const open=slots.filter(s=>filled[s.id]===undefined);
+  const neededCodes=[...new Set(open.flatMap(s=>s.opts))].filter(k=>!set.has(k));
+  const out=[];
+  for(const s of open){
+    const opts=s.opts.filter(o=>!set.has(o)&&!usedOpts.has(o)&&eligible(o,set,standing));
+    if(!opts.length) continue;
+    // For choice slots, rank options; keep the best few as alternatives
+    const ranked=opts.map(o=>({o,p:priority(s,o,neededCodes)})).sort((a,b)=>b.p-a.p);
+    out.push({slot:s,opts:ranked.slice(0,s.broad?3:4).map(r=>r.o),p:ranked[0].p});
+  }
+  return out.sort((a,b)=>b.p-a.p);
+}
+function* combos(arr,k,start=0,cur=[]){
+  if(cur.length===k){yield cur.slice();return;}
+  for(let i=start;i<arr.length;i++){cur.push(arr[i]);yield* combos(arr,k,i+1,cur);cur.pop();}
+}
+function schedule(courses,cons,variant){
+  // backtracking over sections; variant rotates section order for variety
+  const lists=courses.map(k=>{const l=sections(k).filter(s=>fits(s,cons));const r=variant%Math.max(1,l.length);return l.slice(r).concat(l.slice(0,r));});
+  const pick=[];
+  function bt(i){
+    if(i===courses.length) return true;
+    for(const s of lists[i]){ if(pick.every(p=>!clash(p,s))){pick.push(s);if(bt(i+1))return true;pick.pop();} }
+    return false;
+  }
+  return bt(0)?courses.map((k,i)=>({k,sec:pick[i]})):null;
+}
+function buildPlans(cands,load,cons){
+  const n=Math.min(load,cands.length);
+  if(!n) return {plans:[],blocked:[]};
+  const pool=cands.slice(0,Math.min(cands.length,Math.max(n+3,8)));
+  const sets=[];
+  for(const c of combos(pool,n)){
+    // choose an option per slot; try alternates if the first can't be scheduled
+    sets.push({items:c,score:c.reduce((a,x)=>a+x.p,0)});
+  }
+  sets.sort((a,b)=>b.score-a.score);
+  const plans=[],seen=new Set();
+  for(const st of sets){
+    if(plans.length>=3) break;
+    const optLists=st.items.map(x=>x.opts);
+    // try option combinations (first option first)
+    let done=false;
+    const idx=new Array(optLists.length).fill(0);
+    for(let tries=0;tries<30&&!done;tries++){
+      const ks=optLists.map((l,i)=>l[idx[i]%l.length]);
+      if(new Set(ks).size===ks.length){
+        const key=[...ks].sort().join();
+        for(let v=0;v<3&&!done;v++){
+          const sch=schedule(ks,cons,v+plans.length);
+          if(sch){
+            if(!seen.has(key)){
+              seen.add(key);
+              plans.push({rows:sch.map((r,i)=>({...r,slot:st.items[i].slot})),score:st.score});done=true;
+            }else break;
+          }
+        }
+      }
+      // advance mixed-radix counter
+      for(let i=optLists.length-1;i>=0;i--){idx[i]++; if(idx[i]<optLists[i].length)break; idx[i]=0;}
+    }
+  }
+  // Few distinct class sets? Offer the same classes at different times.
+  if(plans.length&&plans.length<3){
+    const sig=p=>p.rows.map(r=>r.k+r.sec.sec).sort().join();
+    const sigs=new Set(plans.map(sig));
+    for(const base of plans.slice()){
+      for(let v=1;v<8&&plans.length<3;v++){
+        const sch=schedule(base.rows.map(r=>r.k),cons,v);
+        if(!sch) continue;
+        const cand={rows:sch.map((r,i)=>({...r,slot:base.rows[i].slot})),score:base.score,alt:1};
+        if(!sigs.has(sig(cand))){sigs.add(sig(cand));plans.push(cand);}
+      }
+    }
+  }
+  // If every combination failed, find which classes have no section that fits
+  const blocked=pool.map(x=>x.opts[0]).filter(k=>!sections(k).some(s=>fits(s,cons)));
+  return {plans,blocked};
+}
+function roadmap(slots,taken,standing,termIdx,load){
+  const set=new Set(taken); let {filled,used}=assign(slots,set);
+  const sems=[]; let st=standing, t=termIdx;
+  // Spring of senior year
+  const gradIdx=termIdx+(3-standing)*2+(termIdx%2===0?1:0);
+  for(let i=0;i<10;i++){
+    const open=slots.filter(s=>filled[s.id]===undefined);
+    if(!open.length) break;
+    const cands=candidates(slots,filled,set,st,used);
+    // Raise the load above the student's choice only when needed to finish on time
+    const termsLeft=Math.max(1,gradIdx-t+1);
+    const cap=Math.min(6,Math.max(load,Math.ceil(open.length/termsLeft)));
+    const picks=[];
+    for(const c of cands){ if(picks.length>=cap) break; const o=c.opts.find(x=>!picks.includes(x)); if(o){picks.push(o);filled[c.slot.id]=o;used.add(o);} }
+    sems.push({term:termName(t),standing:st,courses:picks,late:t>gradIdx});
+    picks.forEach(p=>set.add(p));
+    t++; if(t%2===0) st=Math.min(3,st+1); // standing advances each fall
+    if(sems.length>=2 && sems.slice(-2).every(s=>!s.courses.length) && st>=3) break;
+  }
+  const left=slots.filter(s=>filled[s.id]===undefined);
+  return {sems,left};
+}
+// term index: even = Fall, odd = Spring. index 0 = Fall 2026
+function termName(i){const fall=i%2===0;const y=2026+Math.ceil(i/2);return (fall?"Fall ":"Spring ")+y;}
+
+/* ---------- UI ---------- */
+const $=s=>document.querySelector(s);
+const state={taken:new Set()};
+function store(){try{localStorage.setItem("zagplan",JSON.stringify({p:$("#program").value,t:$("#term").value,s:$("#standing").value,e:$("#earliest").value,l:$("#latest").value,load:$("#load").value,off:[...document.querySelectorAll("#daysOff input:checked")].map(i=>i.value),taken:[...state.taken]}));}catch(e){}}
+function restore(){try{return JSON.parse(localStorage.getItem("zagplan")||"null");}catch(e){return null;}}
+
+function initInputs(){
+  $("#program").innerHTML=Object.entries(PROGRAMS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("");
+  $("#term").innerHTML=[1,2,3,4,5,6].map(i=>`<option value="${i}">${termName(i)}</option>`).join("");
+  $("#daysOff").innerHTML=["M","T","W","R","F"].map(d=>`<label class="chip"><input type="checkbox" value="${d}"><span>${{M:"Mon",T:"Tue",W:"Wed",R:"Thu",F:"Fri"}[d]}</span></label>`).join("");
+  const saved=restore();
+  if(saved){
+    $("#program").value=saved.p||"FIN"; $("#term").value=saved.t||"1"; $("#standing").value=saved.s||"1";
+    $("#earliest").value=saved.e||"480"; $("#latest").value=saved.l||"1080"; $("#load").value=saved.load||"3";
+    (saved.off||[]).forEach(d=>{const i=document.querySelector(`#daysOff input[value="${d}"]`);if(i)i.checked=true;});
+    (saved.taken||[]).forEach(k=>C[k]&&state.taken.add(k));
+  }
+  renderTaken();
+  $("#program").addEventListener("change",()=>{renderTaken();store();});
+  ["#term","#standing","#earliest","#latest","#load"].forEach(s=>$(s).addEventListener("change",store));
+  $("#daysOff").addEventListener("change",store);
+  $("#paste").addEventListener("change",e=>{
+    const found=e.target.value.toUpperCase().match(/[A-Z]{3,4}\s*-?\s*\d{3}[A-Z]?/g)||[];
+    let n=0; found.forEach(f=>{const k=norm(f); if(C[k]&&!state.taken.has(k)){state.taken.add(k);n++;}});
+    e.target.value=""; e.target.placeholder=n?`Added ${n} class${n>1?"es":""} ✓`:"No matching business classes found";
+    renderTaken(); store();
+  });
+  $("#go").addEventListener("click",run);
+}
+function renderTaken(){
+  const pk=$("#program").value, p=PROGRAMS[pk];
+  const lower=["MATH114","MATH148","MATH157","BUSN111","ACCT260","ACCT261","ECON201","ECON202","BUSN230","MATH321","BMIS235","BUSN283"];
+  const upperCore=["BFIN320","MGMT350","MKTG310","OPER340","BUSN480","BUSN481"];
+  const conc=[...new Set(p.conc.flatMap(s=>s.opts))];
+  const shown=new Set([...lower,...upperCore,...conc]);
+  const other=[...state.taken].filter(k=>!shown.has(k));
+  const groups=[["Lower-division business core",lower],["Upper-division business core",upperCore],[p.acct?"Accounting major":"Your concentration",conc]];
+  if(other.length) groups.push(["Other classes you added",other]);
+  $("#takenGroups").innerHTML=groups.map(([t,list],gi)=>`<div class="group"><h3>${t}<button class="link" data-all="${gi}">select all</button></h3><div class="chips">${list.map(k=>`<label class="chip" title="${C[k].t}"><input type="checkbox" value="${k}" ${state.taken.has(k)?"checked":""}><span>${code(k)}</span></label>`).join("")}</div></div>`).join("");
+  $("#takenGroups").querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{i.checked?state.taken.add(i.value):state.taken.delete(i.value);store();}));
+  $("#takenGroups").querySelectorAll("button[data-all]").forEach(b=>b.addEventListener("click",()=>{
+    const boxes=[...b.closest(".group").querySelectorAll("input")]; const all=boxes.every(x=>x.checked);
+    boxes.forEach(x=>{x.checked=!all; !all?state.taken.add(x.value):state.taken.delete(x.value);}); store();
+  }));
+}
+
+const COLORS=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c6)"];
+let lastPlans=[];
+function run(){
+  const pk=$("#program").value, slots=slotsFor(pk);
+  const standing=+$("#standing").value, termIdx=+$("#term").value, load=+$("#load").value;
+  const cons={earliest:+$("#earliest").value,latest:+$("#latest").value,off:new Set([...document.querySelectorAll("#daysOff input:checked")].map(i=>i.value))};
+  const set=new Set(state.taken);
+  const {filled,used}=assign(slots,set);
+  const cands=candidates(slots,filled,set,standing,used);
+  let {plans,blocked}=buildPlans(cands,load,cons), planLoad=Math.min(load,cands.length);
+  while(!plans.length&&planLoad>1){ planLoad--; ({plans}=buildPlans(cands,planLoad,cons)); }
+  const reduced=plans.length&&planLoad<Math.min(load,cands.length);
+  lastPlans=plans;
+  const road=roadmap(slots,set,standing,termIdx,load);
+
+  // progress
+  const areas=[["Business core","core"],[PROGRAMS[pk].acct?"Accounting major":"Concentration","conc"]];
+  if(!PROGRAMS[pk].acct) areas.push(["Broadening & international","major"]);
+  const prog=areas.map(([t,a])=>{const ss=slots.filter(s=>s.area===a);const d=ss.filter(s=>filled[s.id]!==undefined).length;return {t,d,n:ss.length};});
+  const totalD=prog.reduce((a,x)=>a+x.d,0), totalN=prog.reduce((a,x)=>a+x.n,0);
+  const gateOk=gateMet(set);
+
+  // later (not yet eligible) needed classes
+  const openSlots=slots.filter(s=>filled[s.id]===undefined);
+  const candSlotIds=new Set(cands.map(c=>c.slot.id));
+  const later=openSlots.filter(s=>!candSlotIds.has(s.id));
+
+  const neededCodes=[...new Set(openSlots.flatMap(s=>s.opts))].filter(k=>!set.has(k));
+  const consider=cands.slice(0,9).map(c=>{
+    const k=c.opts[0], u=unlockCount(k,neededCodes);
+    const tags=[];
+    if(isGateClass(k)) tags.push(`<span class="tag gate">Needed for upper-division</span>`);
+    tags.push(`<span class="tag ${c.slot.area==="core"?"req":""}">${c.slot.area==="core"?"Business core":c.slot.area==="conc"?(PROGRAMS[pk].acct?"Accounting major":"Concentration"):"Major requirement"}</span>`);
+    if(u) tags.push(`<span class="tag unl">Unlocks ${u}</span>`);
+    const alts=c.opts.slice(1);
+    return `<div class="cc"><div class="code">${code(k)} <span style="font-weight:500;color:var(--muted);font-size:12.5px">· ${C[k].cr} cr</span></div><div class="name">${C[k].t}</div><div>${tags.join("")}</div>${c.slot.label!==C[k].t||alts.length?`<div class="why">${c.slot.label!==C[k].t?c.slot.label:""}${alts.length?`${c.slot.label!==C[k].t?" · ":""}or ${alts.map(code).join(", ")}`:""}</div>`:""}</div>`;
+  }).join("");
+
+  const tabs=plans.map((p,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">Plan ${"ABC"[i]}</button>`).join("");
+  const res=$("#results");
+  res.innerHTML=`
+  <div class="card">
+    <div class="res-h"><h2>Where you stand</h2><span class="sub">${PROGRAMS[pk].name} · ${totalD} of ${totalN} business requirements done</span></div>
+    <div class="progress">${prog.map(x=>`<div class="pbox"><div class="t">${x.t}</div><div class="v">${x.d}/${x.n}</div><div class="bar"><i style="width:${x.n?100*x.d/x.n:0}%"></i></div></div>`).join("")}</div>
+    ${!gateOk&&standing>=2?`<p class="warnbox" style="margin:14px 0 0">To take 300+ level business classes you need ACCT 260–261, statistics, BMIS 235 and ECON 201–202 done with a 2.70 GPA across them and no grade below C-. ZagPlan puts those first.</p>`:""}
+  </div>
+
+  <div class="card">
+    <div class="res-h"><h2>Classes to consider for ${termName(termIdx)}</h2><span class="sub">Ranked by what keeps you on track</span></div>
+    ${consider?`<div class="consider">${consider}</div>`:`<p>${openSlots.length?"Nothing new opens up for you this term. Use it for University Core classes and electives.":"🎉 You've finished every business requirement ZagPlan tracks."}</p>`}
+    ${later.length?`<p class="later"><b>Coming later</b> (prerequisites or class standing needed first): ${later.slice(0,12).map(s=>s.opts.length===1?code(s.opts[0]):s.label).join(" · ")}${later.length>12?" …":""}</p>`:""}
+  </div>
+
+  <div class="card">
+    <div class="res-h"><h2>Sample registration plans</h2><span class="sub">${plans.length?planLoad:load} business classes · fits your time constraints</span></div>
+    ${reduced?`<p class="warnbox" style="margin:0 0 12px">${load} business classes don't fit in your open hours without a time conflict, so these plans use ${planLoad}.${blocked.length?` Classes with no section in your open hours: <b>${blocked.map(code).join(", ")}</b>.`:""} Open up more time to fit more.</p>`:""}
+    ${plans.length?`<div class="plans-tabs" role="tablist">${tabs}</div><div id="planView"></div>
+    <div class="actions" style="margin-top:12px"><button id="copyPlan">Copy this plan</button><button onclick="window.print()">Print</button></div>
+    <p class="note">Section numbers and times are samples so you can practice planning. Look up the real sections for these classes in Zagweb before you register.</p>`
+    : cands.length?`<div class="warnbox">No conflict-free schedule fits your time constraints.${blocked.length?` These classes have no section in your open hours: <b>${blocked.map(code).join(", ")}</b>.`:""} Try opening up an earlier start, a later finish or one more day.</div>`
+    :`<p>No business classes are available to plan this term. Fill your schedule with University Core and electives.</p>`}
+  </div>
+
+  <div class="card">
+    <div class="res-h"><h2>Roadmap to graduation</h2><span class="sub">Prerequisites in order · about ${load} business classes a term, more only when needed to graduate on time</span></div>
+    ${road.sems.some(s=>s.late&&s.courses.length)?`<p class="warnbox" style="margin:0 0 12px">At this pace some classes run past spring of your senior year. A summer class or a heavier term would get you done on time.</p>`:""}
+    <div class="road">${road.sems.filter(s=>s.courses.length).map(s=>`<div class="sem"${s.late?' style="border-color:#e8c27a"':""}><h4>${s.term} <span>· ${["First year","Sophomore","Junior","Senior"][s.standing]}</span></h4><ul>${s.courses.map(k=>`<li><b>${code(k)}</b> ${C[k].t}</li>`).join("")}</ul></div>`).join("")||"<p>All set.</p>"}</div>
+    ${road.left.length?`<p class="note">Not placed yet: ${road.left.map(s=>s.label).join(", ")}. Talk with your advisor about these.</p>`:""}
+    <p class="note">Gonzaga also requires the University Core and 128 total credits. Add those classes around these.</p>
+  </div>`;
+
+  if(plans.length){
+    const show=i=>{
+      res.querySelectorAll(".plans-tabs button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.i===i));
+      $("#planView").innerHTML=planHTML(plans[i],cons);
+      $("#copyPlan").onclick=()=>copyPlan(plans[i],i);
+    };
+    res.querySelectorAll(".plans-tabs button").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.i)));
+    show(0);
+  }
+  store();
+  if(window.innerWidth<960) res.scrollIntoView({behavior:"smooth"});
+}
+function planHTML(plan,cons){
+  const cr=plan.rows.reduce((a,r)=>a+C[r.k].cr,0);
+  const timed=plan.rows.filter(r=>!r.sec.flex);
+  const first=timed.length?Math.min(...timed.map(r=>r.sec.s)):0, last=timed.length?Math.max(...timed.map(r=>r.sec.e)):0;
+  const daysUsed=new Set(timed.flatMap(r=>[...r.sec.days]));
+  const free=["M","T","W","R","F"].filter(d=>!daysUsed.has(d)).map(d=>({M:"Mon",T:"Tue",W:"Wed",R:"Thu",F:"Fri"}[d]));
+  const rows=plan.rows.map((r,i)=>`<tr><td><span class="sw" style="background:${COLORS[i%6]}"></span><b>${code(r.k)}</b></td><td>${C[r.k].t}${r.slot.label!==C[r.k].t?`<div style="font-size:12px;color:var(--muted)">${r.slot.label}</div>`:""}</td><td>${r.sec.sec}</td><td>${r.sec.flex?"Arranged":`${r.sec.days} ${fmt(r.sec.s)}–${fmt(r.sec.e)}`}</td><td>${C[r.k].cr}</td></tr>`).join("");
+  // calendar 8am-6pm
+  const S0=480,S1=1080,H=34; // px per hour
+  const px=m=>(m-S0)/60*H;
+  const hours=[];for(let m=S0;m<=S1;m+=60)hours.push(m);
+  const col=d=>{
+    let h=`<div class="col" style="height:${px(S1)}px">`;
+    hours.forEach(m=>h+=`<div class="hr" style="top:${px(m)}px"></div>`);
+    if(cons.off.has(d)) h+=`<div class="off" style="top:0;height:100%"></div>`;
+    else{
+      if(cons.earliest>S0) h+=`<div class="off" style="top:0;height:${px(cons.earliest)}px"></div>`;
+      if(cons.latest<S1) h+=`<div class="off" style="top:${px(cons.latest)}px;height:${px(S1)-px(cons.latest)}px"></div>`;
+    }
+    plan.rows.forEach((r,i)=>{ if(!r.sec.flex&&r.sec.days.includes(d)) h+=`<div class="blk" style="top:${px(r.sec.s)}px;height:${px(r.sec.e)-px(r.sec.s)}px;background:${COLORS[i%6]}"><b>${code(r.k)}</b>${fmt(r.sec.s).replace(" ","")}</div>`;});
+    return h+"</div>";
+  };
+  const times=`<div class="times" style="height:${px(S1)}px">${hours.map(m=>`<div class="tl" style="top:${px(m)}px">${fmt(m).replace(":00","").replace(" ","")}</div>`).join("")}</div>`;
+  return `<div class="plan-meta"><span><b>${cr}</b> business credits</span>${plan.alt?`<span>Same classes, different times</span>`:""}${timed.length?`<span>Classes <b>${fmt(first)} – ${fmt(last)}</b></span>`:""}<span>Free days: <b>${free.length?free.join(", "):"none"}</b></span></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Course</th><th>Name</th><th>Sec</th><th>Days / time</th><th>Cr</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="cal"><div class="hd"></div>${["Mon","Tue","Wed","Thu","Fri"].map(d=>`<div class="hd">${d}</div>`).join("")}${times}${["M","T","W","R","F"].map(col).join("")}</div>`;
+}
+function copyPlan(plan,i){
+  const txt=`ZagPlan · Plan ${"ABC"[i]} (${termName(+$("#term").value)})\n`+plan.rows.map(r=>`${code(r.k)}  ${C[r.k].t}  ·  Sec ${r.sec.sec}  ·  ${r.sec.flex?"Arranged":r.sec.days+" "+fmt(r.sec.s)+"-"+fmt(r.sec.e)}  ·  ${C[r.k].cr} cr`).join("\n");
+  const b=$("#copyPlan");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="Copied ✓";setTimeout(()=>b.textContent="Copy this plan",1500);}).catch(()=>{prompt("Copy your plan:",txt);});
+}
+initInputs();
+</script>
 </body>
 </html>
