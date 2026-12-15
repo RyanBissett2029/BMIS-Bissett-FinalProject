@@ -3,112 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course Compass: Registration Planner for Business Students</title>
-  <meta name="description" content="Enter your completed classes and business major to get recommended courses and conflict-free sample schedules.">
+  <title>Course Compass: Registration Planning for Business Students</title>
+  <meta name="description" content="Course Compass turns your completed classes and business major into classes to consider and conflict-free sample schedules.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <div class="brand">
+      <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">CC</span>
         <div>
           <h1>Course Compass</h1>
           <p class="tagline">Registration planning for business students, done in seconds.</p>
         </div>
-      </div>
-      <span class="catalog-name" id="catalogName"></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="planner.html">Planner</a>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap layout">
-    <!-- ===== Inputs ===== -->
-    <form id="plannerForm" class="panel inputs" novalidate>
-      <section class="step">
-        <h2><span class="step-num">1</span> Your major</h2>
-        <label class="field">
-          <span>Field of study</span>
-          <select id="major" required></select>
-        </label>
-      </section>
+  <main class="wrap home">
+    <section class="hero">
+      <h2>Stop piecing together your schedule by hand.</h2>
+      <p>Every semester, business students juggle degree requirements, prerequisites and their own time limits to build a registration plan. Course Compass does that work for you.</p>
+      <a class="btn-primary btn-inline" href="planner.html">Start planning</a>
+    </section>
 
-      <section class="step">
-        <h2><span class="step-num">2</span> Classes you've completed</h2>
-        <p class="hint">Check everything you've passed or are finishing this term. Checking a course also checks its prerequisites.</p>
-        <div class="course-tools">
-          <input type="search" id="courseSearch" placeholder="Search, e.g. ACCT or Marketing" aria-label="Search courses">
-          <button type="button" class="btn-link" id="clearCourses">Clear all</button>
-        </div>
-        <p class="count" id="completedCount">0 courses selected</p>
-        <div id="courseList" class="course-list"></div>
-      </section>
-
-      <section class="step">
-        <h2><span class="step-num">3</span> Semester &amp; time constraints</h2>
-        <div class="row">
-          <label class="field">
-            <span>Planning for</span>
-            <select id="season">
-              <option>Fall</option>
-              <option>Spring</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Year</span>
-            <input type="number" id="year" min="2024" max="2040">
-          </label>
-        </div>
-        <label class="field">
-          <span>Max business credits this semester: <strong id="creditsOut">15</strong></span>
-          <input type="range" id="maxCredits" min="3" max="18" step="3" value="15">
-        </label>
-        <fieldset class="field">
-          <legend>Days you <em>can't</em> be on campus</legend>
-          <div class="day-toggles" id="daysOff"></div>
-        </fieldset>
-        <div class="row">
-          <label class="field">
-            <span>No classes before</span>
-            <select id="earliest"></select>
-          </label>
-          <label class="field">
-            <span>No classes after</span>
-            <select id="latest"></select>
-          </label>
-        </div>
-        <fieldset class="field">
-          <legend>Other busy times (work, practice, etc.)</legend>
-          <div id="busyList" class="busy-list"></div>
-          <button type="button" class="btn-link" id="addBusy">+ Add a busy time</button>
-        </fieldset>
-      </section>
-
-      <button type="submit" class="btn-primary">Build my plan</button>
-    </form>
-
-    <!-- ===== Results ===== -->
-    <section class="results" id="results" aria-live="polite">
-      <div class="panel empty-state" id="emptyState">
-        <h2>Your plan will appear here</h2>
-        <p>Pick your major, check off the classes you've taken, set your schedule limits, then click <strong>Build my plan</strong>. You'll get:</p>
-        <ul>
-          <li><strong>Degree progress</strong>: what's done and what's left</li>
-          <li><strong>Classes to consider</strong>: what you can take next and why</li>
-          <li><strong>Sample schedules</strong>: no time conflicts, ready to register</li>
-          <li><strong>Graduation roadmap</strong>: a semester-by-semester path to finish</li>
-        </ul>
-      </div>
-      <div id="output" hidden></div>
+    <section class="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">How it works</h2>
+      <ol class="how-steps">
+        <li class="panel">
+          <span class="step-num">1</span>
+          <h3>Pick your major</h3>
+          <p>Choose your business field of study.</p>
+        </li>
+        <li class="panel">
+          <span class="step-num">2</span>
+          <h3>Check off your classes</h3>
+          <p>Mark what you've completed. Prerequisites fill in automatically.</p>
+        </li>
+        <li class="panel">
+          <span class="step-num">3</span>
+          <h3>Set your limits</h3>
+          <p>Credit load, days off, earliest and latest class times, work hours.</p>
+        </li>
+        <li class="panel">
+          <span class="step-num">4</span>
+          <h3>Get your plan</h3>
+          <p>Ranked classes to consider, three conflict-free schedules and a path to graduation.</p>
+        </li>
+      </ol>
     </section>
   </main>
 
   <footer class="wrap site-footer">
-    <p>Sample catalog data for demonstration. Always confirm requirements and section times with your advisor and the official course schedule before registering.</p>
-    <p>BMIS Final Project, Ryan Bissett</p>
+    <p>&copy; 2026 Ryan Bissett · BMIS Final Project</p>
   </footer>
-
-  <script src="js/catalog.js"></script>
-  <script src="js/planner.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>
