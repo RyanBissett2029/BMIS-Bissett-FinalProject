@@ -75,6 +75,9 @@ details.dept .chips{padding:2px 10px 10px}
 .aprow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 10px;font-size:13px;border-top:1px solid #f0f2f5}
 .aprow .to{color:var(--muted);font-size:12px}
 .aprow .ok{color:var(--ok);font-weight:600}
+.aprow[hidden]{display:none}
+.apsearch{padding:4px 10px 8px}
+.apsearch input{padding:7px 10px;font-size:13.5px}
 .aprow select{width:auto;padding:3px 6px;font-size:13px}
 details.hist{margin-top:16px;border:1px solid var(--navy2);border-radius:10px;background:#f7f9fc}
 details.hist summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:14px;color:var(--navy);display:flex;justify-content:space-between;gap:8px}
@@ -195,7 +198,9 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 20px 4
       <div class="group">
         <h3>Credit from high school</h3>
         <details class="dept" id="apBox"><summary><span>AP exam scores</span><span class="cnt" id="apCnt"></span></summary>
+          <div class="apsearch"><input type="search" id="apSearch" placeholder="Search AP exams (e.g. calc, history, spanish)" aria-label="Search AP exams" autocomplete="off"></div>
           <div id="apList"></div>
+          <p class="hint" id="apNone" hidden style="padding:6px 10px;margin:0">No AP exam matches that. Try a shorter word.</p>
           <p class="hint" style="padding:0 10px 10px;margin:0">Scores and credit follow Gonzaga's Advanced Placement chart. Pick your score to see what it earns. Majors-only options (Studio Art portfolio review, ENVS 101) aren't shown.</p>
         </details>
         <details class="dept" id="dualBox"><summary><span>Dual credit · College in the High School · Running Start</span><span class="cnt" id="dualCnt"></span></summary>
@@ -569,6 +574,8 @@ const AP=[
   ["U.S. History",[[4,3,["HIST103"]]]],
   ["World History",[[4,3,["HIST112"]]]],
 ];
+// Extra search words students actually type
+const AP_ALIAS={"Calculus AB":"calc math","Calculus BC":"calc math","Precalculus":"precalc math","Statistics":"stats math","U.S. History":"apush us history american","World History":"whap","European History":"euro","U.S. Government & Politics":"gov govt us american politics","Comparative Government & Politics":"gov govt comp politics","Microeconomics":"micro econ","Macroeconomics":"macro econ","English Language & Composition":"lang writing","English Literature & Composition":"lit","Computer Science A":"csa comp sci coding","Psychology":"psych","Human Geography":"geo aphg","Environmental Science":"apes enviro","Physics 1":"science","Physics 2":"science","Biology":"bio science","Chemistry":"chem science","Art History":"arts","Music Theory":"music","Music Theory: Aural & Non-aural subscores":"music","Music Listening & Literature":"music"};
 const apTier=(n,sc)=>{const e=AP.find(x=>x[0]===n); return e&&[...e[1]].reverse().find(t=>sc>=t[0]);};
 // What each entered AP score earns, with Gonzaga's Calculus AB + BC rule applied
 function apAwards(){
@@ -848,6 +855,8 @@ function initInputs(){
     if(!confirm("Deselect every class, AP score and dual credit you've entered?")) return;
     state.taken.clear(); state.ap={}; state.dual.clear(); creditChanged();
   });
+  $("#apSearch").addEventListener("input",filterAP);
+  $("#apSearch").addEventListener("keydown",e=>{ if(e.key==="Escape"){e.target.value="";filterAP();} if(e.key==="Enter") e.preventDefault(); });
   $("#apList").addEventListener("change",e=>{const n=e.target.dataset.ap; if(!n)return; e.target.value?state.ap[n]=e.target.value:delete state.ap[n]; creditChanged();});
   $("#dualList").addEventListener("change",e=>{const n=e.target.dataset.dual; if(!n)return; e.target.checked?state.dual.add(n):state.dual.delete(n); creditChanged();});
   $("#histBody").addEventListener("click",e=>{const b=e.target.closest("[data-rm]"); if(!b)return; const [t,v]=[b.dataset.rm.slice(0,1),b.dataset.rm.slice(2)];
@@ -914,12 +923,20 @@ function renderCredit(){
   const tierText=tiers=>tiers.map(([m,cr,keys],i)=>{const hi=i<tiers.length-1?tiers[i+1][0]-1:5;return `${m===hi?m:m+"–"+hi}: ${keys.map(code).join(" + ")} (${cr} cr)`;}).join(" · ");
   $("#apList").innerHTML=AP.map(([n,tiers])=>{const sc=+state.ap[n]||0,a=aw[n];
     const status=!sc?`<span class="to">${tierText(tiers)}</span>`:a.keys.length?`<span class="to"><span class="ok">✓ ${a.keys.map(code).join(" + ")} · ${a.cr} cr</span>${a.note?`<br>${a.note}`:""}</span>`:`<span class="to">${a.note||`No credit for a ${sc}. Gonzaga needs a ${tiers[0][0]} or higher.`}</span>`;
-    return `<div class="aprow"><span>${n}<br>${status}</span><select data-ap="${n}" aria-label="${n} score"><option value="">—</option>${[5,4,3,2,1].map(v=>`<option${sc===v?" selected":""}>${v}</option>`).join("")}</select></div>`;}).join("");
+    const words=`${n} ${tiers.flatMap(t=>t[2]).map(code).join(" ")} ${AP_ALIAS[n]||""}`.toLowerCase();
+    return `<div class="aprow" data-s="${words}"><span>${n}<br>${status}</span><select data-ap="${n}" aria-label="${n} score"><option value="">—</option>${[5,4,3,2,1].map(v=>`<option${sc===v?" selected":""}>${v}</option>`).join("")}</select></div>`;}).join("");
   $("#dualList").innerHTML=DUAL.map(([n,k])=>`<span class="cw"><label class="chip"><input type="checkbox" data-dual="${n}"${state.dual.has(n)?" checked":""}><span>${n}</span></label><button type="button" class="info" data-k="${k}" aria-label="What does ${n} count as?">i</button></span>`).join("");
   const na=AP.filter(([n])=>state.ap[n]).length, nd=state.dual.size;
   $("#apCnt").textContent=na?`${na} entered`:""; $("#apCnt").classList.toggle("on",!!na);
   $("#dualCnt").textContent=nd?`${nd} checked`:""; $("#dualCnt").classList.toggle("on",!!nd);
   if(na) $("#apBox").open=true; if(nd) $("#dualBox").open=true;
+  filterAP();
+}
+function filterAP(){
+  const q=$("#apSearch").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let shown=0;
+  document.querySelectorAll("#apList .aprow").forEach(r=>{const ok=q.every(w=>r.dataset.s.includes(w)); r.hidden=!ok; if(ok)shown++;});
+  $("#apNone").hidden=!!shown;
 }
 function creditChanged(){renderCredit();renderTaken();store();}
 function renderHistory(){
