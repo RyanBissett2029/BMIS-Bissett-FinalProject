@@ -193,7 +193,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px 20px 4
         <h3>Credit from high school</h3>
         <details class="dept" id="apBox"><summary><span>AP exam scores</span><span class="cnt" id="apCnt"></span></summary>
           <div id="apList"></div>
-          <p class="hint" style="padding:0 10px 10px;margin:0">ZagPlan counts a score of 4 or 5. Gonzaga's AP chart sets the exact score and credit for each exam, so confirm yours with the registrar.</p>
+          <p class="hint" style="padding:0 10px 10px;margin:0">Scores and credit follow Gonzaga's Advanced Placement chart. Pick your score to see what it earns. Majors-only options (Studio Art portfolio review, ENVS 101) aren't shown.</p>
         </details>
         <details class="dept" id="dualBox"><summary><span>Dual credit · College in the High School · Running Start</span><span class="cnt" id="dualCnt"></span></summary>
           <div class="chips" id="dualList"></div>
@@ -378,10 +378,13 @@ const C = {
   // Credit from high school that counts toward a requirement area rather than one course
   TR_UELT:{t:"Literature credit from high school",cr:3,code:"Literature credit",uc:["UELT"],tr:1},
   TR_UHST:{t:"History credit from high school",cr:3,code:"History credit",uc:["UHST"],tr:1},
-  TR_UFAD:{t:"Fine arts credit from high school",cr:3,code:"Fine arts credit",uc:["UFAD"],tr:1},
+  TR_UFAD:{t:"Fine Arts & Design core credit (or an Arts & Sciences elective)",cr:3,code:"Fine arts credit",uc:["UFAD"],tr:1},
   TR_SCI:{t:"Science credit (ask your advisor if it meets Scientific Inquiry)",cr:4,code:"Science credit",tr:1},
   TR_LANG:{t:"World language credit (elective)",cr:4,code:"Language credit",tr:1},
   TR_ELEC:{t:"Elective credit",cr:3,code:"Elective credit",tr:1},
+  TR_CRES:{t:"Critical Race & Ethnic Studies elective (counts toward a CRES minor)",cr:3,code:"CRES elective",tr:1},
+  TR_PHYS:{t:"Lower-division physics elective",cr:3,code:"Physics elective",tr:1},
+  TR_MATHE:{t:"Lower-division math elective",cr:4,code:"Math elective",tr:1},
 };
 const GATE = [["ACCT260"],["ACCT261"],["BUSN230","MATH321"],["BMIS235"],["ECON201"],["ECON202"]];
 const INTL = ["BFIN327","ECON311","ECON321","MKTG417","MGMT355"];
@@ -519,21 +522,62 @@ const UCORE=[
   {code:"USBH",label:"Social & Behavioral Sciences",yr:0},
 ];
 const DESIGS=[["UWRT","Writing Enriched",2],["UGST","Global Studies",1],["UASJ","Social Justice",1]];
-/* AP exams and dual-credit subjects -> the Gonzaga class or requirement they usually cover.
-   Gonzaga's AP chart sets the exact score for each exam; ZagPlan counts a 4 or 5. */
-const AP_MIN=4;
+/* Gonzaga's Advanced Placement chart (undergraduate admission). Each exam: tiers of
+   [minimum score, credits, Gonzaga classes, note]; the highest tier your score reaches applies.
+   Majors-only options (Studio Art portfolio review, ENVS 101) are left out: ZagPlan is for business students. */
+const L4=(sub)=>[[4,4,[sub+"101"]],[5,8,[sub+"101",sub+"102"]]];
 const AP=[
-  ["Calculus AB",["MATH157"]],["Calculus BC",["MATH157"]],["Statistics",["MATH121"]],
-  ["Microeconomics",["ECON201"]],["Macroeconomics",["ECON202"]],
-  ["English Language & Composition",["ENGL101"]],["English Literature & Composition",["TR_UELT"]],
-  ["U.S. History",["TR_UHST"]],["World History: Modern",["TR_UHST"]],["European History",["TR_UHST"]],
-  ["Psychology",["PSYC101"]],["U.S. Government & Politics",["POLS101"]],["Comparative Government & Politics",["TR_ELEC"]],["Human Geography",["TR_ELEC"]],
-  ["Art History",["TR_UFAD"]],["Music Theory",["TR_UFAD"]],["Studio Art",["TR_UFAD"]],
-  ["Biology",["TR_SCI"]],["Chemistry",["TR_SCI"]],["Environmental Science",["TR_SCI"]],["Physics 1",["TR_SCI"]],["Physics C: Mechanics",["TR_SCI"]],
-  ["Computer Science A",["TR_ELEC"]],["Computer Science Principles",["TR_ELEC"]],
-  ["Spanish Language",["TR_LANG"]],["French Language",["TR_LANG"]],["German Language",["TR_LANG"]],["Chinese Language",["TR_LANG"]],["Japanese Language",["TR_LANG"]],["Italian Language",["TR_LANG"]],["Latin",["TR_LANG"]],
-  ["Seminar / Research",["TR_ELEC"]],
+  ["African American Studies",[[4,3,["TR_CRES"]]]],
+  ["Art History",[[4,3,["VART115"]],[5,3,["VART190"]]]],
+  ["Art, Studio 2-D Design",[[4,3,["TR_UFAD"]]]],
+  ["Art, Studio 3-D Design",[[4,3,["TR_UFAD"]]]],
+  ["Art, Studio Drawing",[[4,3,["TR_UFAD"]]]],
+  ["Biology",[[4,3,["BIOL104","BIOL104L"]],[5,3,["BIOL104","BIOL104L"],"Most STEM students take BIOL 105 instead (no lab credit)."]]],
+  ["Calculus AB",[[4,4,["MATH157"]]]],
+  ["Calculus BC",[[4,4,["MATH157"]],[5,8,["MATH157","MATH258"]]]],
+  ["Chemistry",[[4,3,["CHEM198"]],[5,3,["CHEM198"],"Or CHEM 101; 1 credit of CHEM 101L possible after review of your AP lab notebook."]]],
+  ["Chinese Language",L4("CHIN")],
+  ["Computer Science A",[[4,3,["CPSC121"]]]],
+  ["English Language & Composition",[[4,3,["ENGL190"]],[5,3,["ENGL101"]]]],
+  ["English Literature & Composition",[[4,3,["ENGL102"]]]],
+  ["Environmental Science",[[4,3,["BIOL104","BIOL104L"]]]],
+  ["European History",[[4,3,["HIST102"]]]],
+  ["French Language",L4("FREN")],
+  ["German Language",L4("GERM")],
+  ["Comparative Government & Politics",[[4,3,["POLS103"]]]],
+  ["U.S. Government & Politics",[[4,3,["POLS101"]]]],
+  ["Human Geography",[[4,3,["EDTE469"]]]],
+  ["Italian Language",L4("ITAL")],
+  ["Japanese Language",L4("JPNE")],
+  ["Latin",[[4,3,["LATN201"]]]],
+  ["Macroeconomics",[[4,3,["ECON202"]]]],
+  ["Microeconomics",[[4,3,["ECON201"]]]],
+  ["Music Listening & Literature",[[4,3,["MUSC171"]]]],
+  ["Music Theory",[[4,3,["MUSC161"]]]],
+  ["Music Theory: Aural & Non-aural subscores",[[4,1,["MUSC161L"],"Needs a 4 on both sections."]]],
+  ["Physics 1",[[4,3,["TR_PHYS"]],[5,4,["PHYS111"]]]],
+  ["Physics 2",[[4,3,["PHYS107"]],[5,4,["PHYS112"],"No lab credit."]]],
+  ["Physics C: Electricity & Magnetism",[[4,3,["PHYS107"]]]],
+  ["Physics C: Mechanics",[[4,3,["TR_PHYS"]],[5,3,["TR_PHYS"],"You can also take a department exam; pass it to get 4 credits toward PHYS 121 instead (no lab credit)."]]],
+  ["Precalculus",[[4,3,["MATH147"]]]],
+  ["Psychology",[[4,3,["PSYC101"]]]],
+  ["Spanish Language",L4("SPAN")],
+  ["Statistics",[[4,3,["MATH121"]]]],
+  ["U.S. History",[[4,3,["HIST103"]]]],
+  ["World History",[[4,3,["HIST112"]]]],
 ];
+const apTier=(n,sc)=>{const e=AP.find(x=>x[0]===n); return e&&[...e[1]].reverse().find(t=>sc>=t[0]);};
+// What each entered AP score earns, with Gonzaga's Calculus AB + BC rule applied
+function apAwards(){
+  const sc=n=>+state.ap[n]||0, out=[];
+  AP.forEach(([n])=>{ if(!sc(n)) return; const t=apTier(n,sc(n)); out.push({n,sc:sc(n),cr:t?t[1]:0,keys:t?t[2]:[],note:t&&t[3]}); });
+  const ab=out.find(x=>x.n==="Calculus AB"), bc=out.find(x=>x.n==="Calculus BC");
+  if(ab&&bc&&ab.cr&&bc.cr){
+    if(bc.sc>=5){ ab.cr=0; ab.keys=[]; ab.note="Counted under Calculus BC (8 credits max for both)."; }
+    else { ab.keys=["TR_MATHE"]; ab.note="With a 4 on BC too, this becomes a lower-division math elective."; }
+  }
+  return out;
+}
 const DUAL=[
   ["English composition","ENGL101"],["Public speaking","COMM100"],["College algebra / precalculus","MATH147"],["Calculus","MATH157"],["Statistics","MATH121"],
   ["Microeconomics","ECON201"],["Macroeconomics","ECON202"],["Accounting","ACCT260"],["Intro to psychology","PSYC101"],["American government","POLS101"],["Sociology","SOCI101"],
@@ -544,6 +588,16 @@ Object.entries(UCAT).forEach(([k,[t,cr,a]])=>{
   const at=a.split(" "), uc=at.filter(x=>UCORE.some(u=>u.code===x)), ds=at.filter(x=>DESIGS.some(d=>d[0]===x));
   if(C[k]){C[k].uc=uc;C[k].ds=ds;} else C[k]={t,cr,uc,ds,gen:1};
 });
+// Classes named in the AP chart that aren't already in ZagPlan's data
+[["BIOL104L","Human Ecology Lab",1],["BIOL105","Info Flow in Biological Systems",3],["CHEM198","Chemistry 198 (AP credit)",3],["CHEM101","General Chemistry I",3],
+ ["CHIN101","Elementary Chinese I",4],["CHIN102","Elementary Chinese II",4],["CPSC121","Computer Science I",3],["ENGL190","English 190 (AP credit)",3],["ENGL102","English 102 (AP credit)",3],
+ ["FREN101","Elementary French I",4],["FREN102","Elementary French II",4],["GERM101","Elementary German I",4],["GERM102","Elementary German II",4],["EDTE469","The Five Themes of Geography",3],
+ ["ITAL101","Elementary Italian I",4],["ITAL102","Elementary Italian II",4],["JPNE101","Elementary Japanese I",4],["JPNE102","Elementary Japanese II",4],["LATN201","Latin 201 (AP credit)",3],
+ ["MATH258","Calculus & Analytic Geometry II",4],["MUSC161L","Theory I Ear Training Lab",1],["MUSC161","Music Theory I",3],["MUSC171","Music in the Humanities",3],
+ ["PHYS107","Physics 107 (AP credit)",3],["PHYS111","General Physics I",4],["PHYS112","General Physics II",4],["SPAN101","Elementary Spanish I",4],["SPAN102","Elementary Spanish II",4],
+ ["HIST102","The West and the World",3],["HIST103","United States History I",3],["HIST112","World History",3],["POLS101","Intro to American Politics",3],["POLS103","Intro to Comparative Politics",3],
+ ["PSYC101","General Psychology",3],["MATH121","Introductory Statistics",3],["MATH147","Precalculus",3],["VART115","Art Appreciation",3],["VART190","Art Survey: Prehistoric to Medieval",3],["ENGL101","Writing",3],["BIOL104","Human Ecology",2]]
+ .forEach(([k,t,cr])=>{ if(!C[k]) C[k]={t,cr,apx:1}; });
 function coreSlots(){
   return UCORE.map((u,i)=>({...u,area:"ucore",id:"u"+i,opts:u.code==="UCIS"?["BUSN480"]:Object.keys(C).filter(k=>!C[k].tr&&(C[k].uc||[]).includes(u.code))}));
 }
@@ -754,7 +808,7 @@ const state={taken:new Set(),ap:{},dual:new Set()};
 // Classes credited from AP scores and dual credit: key -> where it came from
 function credited(){
   const m=new Map();
-  AP.forEach(([n,keys])=>{ if((+state.ap[n]||0)>=AP_MIN) keys.forEach(k=>C[k]&&!m.has(k)&&m.set(k,`AP ${n}`)); });
+  apAwards().forEach(a=>a.keys.forEach(k=>C[k]&&!m.has(k)&&m.set(k,`AP ${a.n}`)));
   DUAL.forEach(([n,k])=>{ if(state.dual.has(n)&&C[k]&&!m.has(k)) m.set(k,`Dual credit: ${n}`); });
   return m;
 }
@@ -849,7 +903,11 @@ function renderTaken(){
 }
 
 function renderCredit(){
-  $("#apList").innerHTML=AP.map(([n,keys])=>{const sc=+state.ap[n]||0;return `<div class="aprow"><span>${n}<br><span class="to">${sc>=AP_MIN?`<span class="ok">✓ counts as ${keys.map(code).join(", ")}</span>`:`usually ${keys.map(code).join(", ")}`}</span></span><select data-ap="${n}" aria-label="${n} score"><option value="">—</option>${[5,4,3,2,1].map(v=>`<option${sc===v?" selected":""}>${v}</option>`).join("")}</select></div>`;}).join("");
+  const aw=Object.fromEntries(apAwards().map(a=>[a.n,a]));
+  const tierText=tiers=>tiers.map(([m,cr,keys],i)=>{const hi=i<tiers.length-1?tiers[i+1][0]-1:5;return `${m===hi?m:m+"–"+hi}: ${keys.map(code).join(" + ")} (${cr} cr)`;}).join(" · ");
+  $("#apList").innerHTML=AP.map(([n,tiers])=>{const sc=+state.ap[n]||0,a=aw[n];
+    const status=!sc?`<span class="to">${tierText(tiers)}</span>`:a.keys.length?`<span class="to"><span class="ok">✓ ${a.keys.map(code).join(" + ")} · ${a.cr} cr</span>${a.note?`<br>${a.note}`:""}</span>`:`<span class="to">${a.note||`No credit for a ${sc}. Gonzaga needs a ${tiers[0][0]} or higher.`}</span>`;
+    return `<div class="aprow"><span>${n}<br>${status}</span><select data-ap="${n}" aria-label="${n} score"><option value="">—</option>${[5,4,3,2,1].map(v=>`<option${sc===v?" selected":""}>${v}</option>`).join("")}</select></div>`;}).join("");
   $("#dualList").innerHTML=DUAL.map(([n,k])=>`<span class="cw"><label class="chip"><input type="checkbox" data-dual="${n}"${state.dual.has(n)?" checked":""}><span>${n}</span></label><button type="button" class="info" data-k="${k}" aria-label="What does ${n} count as?">i</button></span>`).join("");
   const na=AP.filter(([n])=>state.ap[n]).length, nd=state.dual.size;
   $("#apCnt").textContent=na?`${na} entered`:""; $("#apCnt").classList.toggle("on",!!na);
@@ -861,12 +919,13 @@ function renderHistory(){
   const taken=[...state.taken].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   const ap=AP.filter(([n])=>state.ap[n]), dual=DUAL.filter(([n])=>state.dual.has(n));
   const cred=credited(), total=new Set([...taken,...cred.keys()]);
-  const crs=[...total].reduce((a,k)=>a+(C[k]?.cr||0),0);
+  const awards=apAwards(), apKeys=new Set(awards.flatMap(a=>a.keys));
+  const crs=[...total].filter(k=>!apKeys.has(k)||state.taken.has(k)).reduce((a,k)=>a+(C[k]?.cr||0),0)+awards.reduce((a,x)=>a+x.cr,0);
   const li=(left,rm)=>`<li><span>${left}</span><button type="button" class="x" data-rm="${rm}" aria-label="Remove">×</button></li>`;
   $("#histCnt").textContent=total.size?`${total.size} classes · about ${crs} credits`:"nothing yet";
   $("#histBody").innerHTML=!total.size&&!ap.length?`<p class="muted" style="margin:4px 0 0">Nothing selected yet. Everything you check off, plus AP and dual credit, shows up here so you can make sure nothing is missing.</p>`:
     (taken.length?`<h4>Checked off (${taken.length})</h4><ul>${taken.map(k=>li(`<b>${code(k)}</b> ${C[k].t} <span class="muted">· ${C[k].cr} cr</span>`,"t:"+k)).join("")}</ul>`:"")
-   +(ap.length?`<h4>AP exams (${ap.length})</h4><ul>${ap.map(([n,keys])=>li(`AP ${n} <span class="muted">· score ${state.ap[n]}</span> → ${+state.ap[n]>=AP_MIN?keys.map(k=>`<b>${code(k)}</b>`).join(", "):`<span class="muted">not counted (ZagPlan counts 4 or 5)</span>`}`,"a:"+n)).join("")}</ul>`:"")
+   +(awards.length?`<h4>AP exams (${awards.length})</h4><ul>${awards.map(a=>li(`AP ${a.n} <span class="muted">· score ${a.sc}</span> → ${a.keys.length?`${a.keys.map(k=>`<b>${code(k)}</b>`).join(" + ")} <span class="muted">· ${a.cr} cr</span>`:`<span class="muted">${a.note||"no credit at this score"}</span>`}`,"a:"+a.n)).join("")}</ul>`:"")
    +(dual.length?`<h4>Dual credit (${dual.length})</h4><ul>${dual.map(([n,k])=>li(`${n} → <b>${code(k)}</b>`,"d:"+n)).join("")}</ul>`:"");
 }
 const COLORS=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c6)"];
