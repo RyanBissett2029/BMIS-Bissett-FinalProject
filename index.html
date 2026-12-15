@@ -13,24 +13,24 @@
 html,body{margin:0;height:100%;background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden}
 .deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 /* 16:9 slide that scales to the window */
-.slide{display:none;width:min(100vw,calc(100vh*16/9));height:min(calc(100vw*9/16),100vh);background:var(--bg);padding:3.8% 5%;font-size:min(1.75vw,calc(100vh*.031));position:relative;overflow:hidden}
+.slide{display:none;width:min(100vw,calc(100vh*16/9));height:min(calc(100vw*9/16),100vh);background:var(--bg);padding:4.5% 5.5%;font-size:min(1.75vw,calc(100vh*.031));position:relative;overflow:hidden}
 .slide.on{display:flex;flex-direction:column}
 .who{display:flex;justify-content:space-between;align-items:baseline;gap:1em;border-bottom:.18em solid var(--navy);padding-bottom:.5em}
-.who h1{font-size:2.2em;line-height:1;margin:0;letter-spacing:-.02em;font-weight:800;color:var(--navy)}
+.who h1{font-size:2.5em;line-height:1;margin:0;letter-spacing:-.02em;font-weight:800;color:var(--navy)}
 .who span{color:var(--muted);font-weight:600;text-align:right}
-.body{flex:1;display:grid;grid-template-columns:2.1fr 1fr;gap:1.8em;align-items:center;padding-top:.9em}
-.ps{display:grid;gap:.75em}
+.body{flex:1;display:grid;grid-template-columns:1.55fr 1fr;gap:2em;align-items:center;padding-top:1.1em}
+.ps{display:grid;gap:.85em}
 .ps div{border-left:.3em solid var(--acc);padding:.2em 0 .2em .9em}
-.ps b{display:block;font-size:.72em;color:var(--acc);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.ps p{margin:.12em 0 0;font-size:.8em;line-height:1.36}
+.ps b{display:block;font-size:.8em;color:var(--acc);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ps p{margin:.15em 0 0;font-size:.95em;line-height:1.33}
 .cards{display:grid;gap:1em}
-.card{display:block;text-decoration:none;color:#fff;background:var(--acc);border-radius:.7em;padding:1em 1.1em;border:0;font:inherit;text-align:left;cursor:pointer;width:100%;box-shadow:0 .4em 1.2em rgba(13,34,64,.18);transition:transform .15s}
+.card{display:block;text-decoration:none;color:#fff;background:var(--acc);border-radius:.7em;padding:1.15em 1.25em;border:0;font:inherit;text-align:left;cursor:pointer;width:100%;box-shadow:0 .4em 1.2em rgba(13,34,64,.18);transition:transform .15s}
 .card.alt{background:var(--navy2)}
 .card:hover,.card:focus-visible{transform:translateY(-.15em);outline:.2em solid var(--navy);outline-offset:.2em}
 .card small{display:block;font-size:.8em;font-weight:700;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
-.card strong{display:block;font-size:1.55em;line-height:1.1;margin:.15em 0}
-.card span{font-size:.85em;opacity:.92}
-.foot{color:var(--muted);font-size:.65em;display:flex;justify-content:space-between;padding-top:.6em}
+.card strong{display:block;font-size:1.8em;line-height:1.1;margin:.15em 0}
+.card span{font-size:.92em;opacity:.92}
+.foot{color:var(--muted);font-size:.7em;display:flex;justify-content:space-between;padding-top:.8em}
 /* Takeaways slide */
 .tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;flex:1;align-content:start;padding-top:1.4em}
 .tk div{background:var(--soft);border-radius:.7em;padding:1.1em;border-top:.3em solid var(--acc)}
@@ -50,9 +50,9 @@ html,body{margin:0;height:100%;background:var(--navy);font-family:system-ui,-app
   <div class="who"><h1>Ryan Bissett</h1><span>BMIS 235 · Final Project</span></div>
   <div class="body">
     <div class="ps">
-      <div><b>The problem</b><p>Making registration plans every semester that fit within your degree requirements and time constraints can be very tedious and time consuming. Poorly made course plans result in a horrible registration day experience, struggling to register for the classes you need and getting stuck with times and professors you don’t want.</p></div>
-      <div><b>How I found it</b><p>After going through several registration windows at Gonzaga, I’ve found that it takes me a super long time to cross check my extra curricular schedule and rate my professor ratings to make useful plans. Additionally when I have failed to make good plans, I've been forced to rework my schedule on the fly while everyone else is registering, losing my chances of getting into the classes I really need.</p></div>
-      <div><b>The solution</b><p>I’ve created a tool that makes the registration planning process incredibly simple and pain free. I designed it specifically for School of Business Administration students. All students have to do is select their concentration from a drop down and check off what courses they've already taken. The site takes these inputs and makes several detailed class plans pulled directly from Zagweb that tell you the class, section, and professor, so you can easily add it to your Zagweb plans.</p></div>
+      <div><b>The problem</b><p>Making registration plans every semester that fit within your degree requirements and time constraints can be very tedious and time consuming.</p></div>
+      <div><b>How I found it</b><p>After experiencing 3 registration windows, I’ve found that it takes me a super long time to cross check my extra curricular schedule and rate my professor ratings to make useful plans, resulting in bad registration experiences.</p></div>
+      <div><b>The solution</b><p>With my new tool, all students have to do is select their concentration from a drop down and check off what courses they've already taken. They are then presented with several detailed class plans pulled directly from Zagweb.</p></div>
     </div>
     <nav class="cards" aria-label="Presentation">
       <a class="card" href="planner.html"><small>Card 1</small><strong>The solution &rarr;</strong><span>ZagPlan, my live registration planner. Watch it work, then come back.</span></a>
