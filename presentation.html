@@ -32,12 +32,12 @@ html,body{margin:0;height:100%;background:var(--navy);font-family:system-ui,-app
 .card span{font-size:.92em;opacity:.92}
 .foot{color:var(--muted);font-size:.7em;display:flex;justify-content:space-between;padding-top:.8em}
 /* Takeaways slide */
-.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;flex:1;align-content:start;padding-top:1.4em}
-.tk div{background:var(--soft);border-radius:.7em;padding:1.1em;border-top:.3em solid var(--acc)}
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;flex:1;align-content:start;padding-top:1.1em}
+.tk div{background:var(--soft);border-radius:.7em;padding:.95em 1em;border-top:.3em solid var(--acc)}
 .tk div:nth-child(2){border-top-color:var(--navy2)}
 .tk div:nth-child(3){border-top-color:#1f7a4d}
-.tk b{display:block;font-size:1.2em;line-height:1.2;margin-bottom:.5em;color:var(--navy)}
-.tk p{margin:0;line-height:1.4}
+.tk b{display:block;font-size:1.05em;line-height:1.2;margin-bottom:.45em;color:var(--navy)}
+.tk p{margin:0;font-size:.74em;line-height:1.45}
 .tk p+p{margin-top:.5em}
 .back{align-self:flex-start;margin-top:1em;font:800 1em system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy);color:#fff;border:0;border-radius:.5em;padding:.6em 1.1em;cursor:pointer}
 .back:focus-visible{outline:.2em solid var(--acc);outline-offset:.2em}
@@ -66,17 +66,16 @@ html,body{margin:0;height:100%;background:var(--navy);font-family:system-ui,-app
   <div class="who"><h1>Takeaways</h1><span>Ryan Bissett</span></div>
   <div class="tk">
     <div>
-      <b>What did this make me think?</b>
-      <p>"Tedious" work is usually rules: prerequisites, class standing and open hours. Software can follow rules faster and more reliably than a person flipping through a catalog.</p>
+      <b>What did this make you think?</b>
+      <p>When it came to the actual problem, I was able to identify it early but I was not aware of how much information went into it. I learned that the hassles of making registration plans went deeper than just working around times and professors. I realized that part of the tedious process I was trying to fix also included closely adhering to all of the schools requirements and guidelines for adding classes.</p>
     </div>
     <div>
       <b>The biggest lesson</b>
-      <p>Start from the real requirements. Reading the actual BBA catalog ("choose one of," junior standing, the lower-division gate) shaped the tool more than any design choice.</p>
+      <p>I would tell them to set aside more time than you would expect. While outsourcing code writing to AI makes the site building process way easier, there are still lots of other inputs that require time and effort to get right. If you want to create a tool that is truly useful and that people will actually use, you have to consider all avenues which can take some time. Additionally, your AI tools as well as Github and Cloudflare can run into lots of different issues, so you need to be able to have time to troubleshoot thoroughly.</p>
     </div>
     <div>
       <b>The hardest part</b>
-      <p>Getting it live. My Cloudflare link kept showing "Hello world" because it never built from my GitHub repo.</p>
-      <p>I compared it with a site that worked, put the tool in one HTML file at the top of the repo, and published with GitHub Pages.</p>
+      <p>The hardest part of the assignment was the extensive specifications I had to make on the site. The difference between my initial site and the finished product was drastic. The most common problems were that the earlier versions of the site were missing classes and concentrations and were also not very intuitive to use. To get through these challenges, I had to make sure my Claude code environment had all the resources it needed to make an accurate and useful tool, as well as testing the site on myself and peers to experiment how to make the site easier to use.</p>
     </div>
   </div>
   <button class="back" type="button" data-go="home">&larr; Back to home</button>
