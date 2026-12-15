@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serve the static site (index.html, planner.html,
+// presentation.html) as assets. GitHub Pages ignores this file.
+{
+  "name": "bmis-bissett-finalproject",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
