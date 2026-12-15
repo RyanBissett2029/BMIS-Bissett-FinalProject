@@ -1,52 +1,25 @@
-# Course Compass: Registration Planner for Business Students
+# ZagPlan: Registration Planner for Business Students
 
-Planning registration every semester around degree requirements and time constraints is tedious. Course Compass does that work for you: enter your **business major** and the **classes you've completed**, set your **time constraints**, and get:
+Making a registration plan every semester that fits your degree requirements and your time constraints is tedious and slow. ZagPlan does that work for business students. Check off the classes you've finished, pick your concentration and block the times you can't do class. ZagPlan then shows:
 
-- **Degree progress**: foundation, business core, major requirements and electives
-- **Classes to consider**: every course you're eligible for this term, ranked by how much it keeps you on track (prerequisite chains, courses offered only in Fall or Spring)
-- **Sample schedules**: three conflict-free plans (Fastest Track, Compact Week, Sleep-In) with a weekly calendar and a copyable registration list
-- **Graduation roadmap**: a semester-by-semester path to finishing your business requirements
+- **Where you stand:** business core, concentration, and broadening/international progress
+- **Classes to consider:** ranked by what keeps you on track (prerequisites, classes that unlock others)
+- **Sample registration plans:** up to three conflict-free schedules with a weekly calendar, plus copy and print
+- **Roadmap to graduation:** prerequisites in order, term by term
 
-Majors supported: Accounting, Finance, Marketing, Management and Business Management Information Systems.
+Requirements follow the BBA degree in the Gonzaga undergraduate catalog. Section times are samples.
 
 ## Project structure
 
 ```
-public/
-  index.html        Page layout
-  css/styles.css    Styling (includes print styles)
-  js/catalog.js     Course catalog: courses, prerequisites, sections, requirements
-  js/planner.js     Planning engine (no DOM; runs in the browser or Node)
-  js/app.js         Form handling and rendering
-wrangler.jsonc      Cloudflare Workers static-site config
+public/index.html   The whole app: HTML, CSS and JavaScript in one file
+wrangler.jsonc      Cloudflare config that serves the public folder
 ```
 
-The site is plain HTML, CSS and JavaScript with no build step. To run it locally, open `public/index.html` in a browser, or serve the folder:
-
-```bash
-npx serve public
-```
-
-## Using real course data
-
-`public/js/catalog.js` holds **sample data**. To use your school's real data, edit:
-
-- `courses`: code, title, credits, prerequisites, the terms it's offered, and its sections (days `MTWRF`, 24-hour times)
-- `core`: business foundation and upper-division core required of every major
-- `majors`: required courses, elective options, and how many electives are needed
+There's no build step. Open `public/index.html` in a browser to run it locally.
 
 ## Deploying on Cloudflare
 
-1. In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository**.
-2. Choose this repository. If it isn't listed, use **Configure GitHub App** to give Cloudflare access to it.
-3. Keep the defaults and deploy. Cloudflare reads `wrangler.jsonc` and serves the `public` folder. Every push to `main` redeploys automatically.
+The Cloudflare Worker must be connected to this GitHub repository (Worker → Settings → Builds → Connect). After that, every push to `main` redeploys, and Cloudflare serves the `public` folder as set in `wrangler.jsonc`.
 
-## How plans are built
-
-1. Remaining requirements = core + major required courses not yet completed, plus enough electives to reach the required count.
-2. A course is **eligible** if all of its prerequisites are completed and it's offered in the chosen term.
-3. Each eligible course gets a priority score: longest chain of courses that depend on it, number of courses it unlocks, required over elective, and a bonus if it's only offered this term.
-4. Every combination of eligible courses and sections that fits your credit limit, days off, time window and busy times is enumerated. Plans with the most credits are then ranked for each goal.
-5. The roadmap repeats the Fastest Track plan term by term until every requirement is planned.
-
-_Sample catalog data is for demonstration only. Always confirm requirements and section times with your advisor and the official schedule._
+_ZagPlan is a student project and not an official Gonzaga University tool. Confirm real sections in Zagweb and check your plan with your advisor._
