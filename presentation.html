@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Bissett · ZagPlan · BMIS 235 Final Project</title>
+<meta name="description" content="Ryan Bissett's BMIS 235 final presentation: ZagPlan, a registration planner for business students.">
+<style>
+/* One-slide hub: name on top, problem left, two cards right.
+   Takeaways is a second slide in this file. Colors match ZagPlan. */
+:root{--bg:#fff;--soft:#f1f4f8;--ink:#1c2430;--muted:#5d6878;--line:#dde3ea;--navy:#0d2240;--navy2:#1b3a66;--acc:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--navy);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+/* 16:9 slide that scales to the window */
+.slide{display:none;width:min(100vw,calc(100vh*16/9));height:min(calc(100vw*9/16),100vh);background:var(--bg);padding:4.5% 5.5%;font-size:min(1.75vw,calc(100vh*.031));position:relative;overflow:hidden}
+.slide.on{display:flex;flex-direction:column}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:1em;border-bottom:.18em solid var(--navy);padding-bottom:.5em}
+.who h1{font-size:2.5em;line-height:1;margin:0;letter-spacing:-.02em;font-weight:800;color:var(--navy)}
+.who span{color:var(--muted);font-weight:600;text-align:right}
+.body{flex:1;display:grid;grid-template-columns:1.55fr 1fr;gap:2em;align-items:center;padding-top:1.1em}
+.ps{display:grid;gap:.85em}
+.ps div{border-left:.3em solid var(--acc);padding:.2em 0 .2em .9em}
+.ps b{display:block;font-size:.8em;color:var(--acc);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ps p{margin:.15em 0 0;font-size:.95em;line-height:1.33}
+.cards{display:grid;gap:1em}
+.card{display:block;text-decoration:none;color:#fff;background:var(--acc);border-radius:.7em;padding:1.15em 1.25em;border:0;font:inherit;text-align:left;cursor:pointer;width:100%;box-shadow:0 .4em 1.2em rgba(13,34,64,.18);transition:transform .15s}
+.card.alt{background:var(--navy2)}
+.card:hover,.card:focus-visible{transform:translateY(-.15em);outline:.2em solid var(--navy);outline-offset:.2em}
+.card small{display:block;font-size:.8em;font-weight:700;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.card strong{display:block;font-size:1.8em;line-height:1.1;margin:.15em 0}
+.card span{font-size:.92em;opacity:.92}
+.foot{color:var(--muted);font-size:.7em;display:flex;justify-content:space-between;padding-top:.8em}
+/* Takeaways slide */
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;flex:1;align-content:start;padding-top:1.4em}
+.tk div{background:var(--soft);border-radius:.7em;padding:1.1em;border-top:.3em solid var(--acc)}
+.tk div:nth-child(2){border-top-color:var(--navy2)}
+.tk div:nth-child(3){border-top-color:#1f7a4d}
+.tk b{display:block;font-size:1.2em;line-height:1.2;margin-bottom:.5em;color:var(--navy)}
+.tk p{margin:0;line-height:1.4}
+.tk p+p{margin-top:.5em}
+.back{align-self:flex-start;margin-top:1em;font:800 1em system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy);color:#fff;border:0;border-radius:.5em;padding:.6em 1.1em;cursor:pointer}
+.back:focus-visible{outline:.2em solid var(--acc);outline-offset:.2em}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide on" id="home" aria-label="Home slide">
+  <div class="who"><h1>Ryan Bissett</h1><span>BMIS 235 · Final Project</span></div>
+  <div class="body">
+    <div class="ps">
+      <div><b>The problem</b><p>Making registration plans every semester that fit within your degree requirements and time constraints can be very tedious and time consuming.</p></div>
+      <div><b>How I found it</b><p>After experiencing 3 registration windows, I’ve found that it takes me a super long time to cross check my extra curricular schedule and rate my professor ratings to make useful plans, resulting in bad registration experiences.</p></div>
+      <div><b>What “fixed” looks like</b><p>With my new tool, all students have to do is select their concentration from a drop down and check off what courses they've already taken. They are then presented with several detailed class plans pulled directly from Zagweb.</p></div>
+    </div>
+    <nav class="cards" aria-label="Presentation">
+      <a class="card" href="planner.html"><small>Card 1</small><strong>The solution &rarr;</strong><span>ZagPlan, my live registration planner. Watch it work, then come back.</span></a>
+      <a class="card alt" href="#takeaways" data-go="takeaways"><small>Card 2</small><strong>Takeaways &rarr;</strong><span>What I learned, and what was hardest.</span></a>
+    </nav>
+  </div>
+  <div class="foot"><span>&copy; 2026 Ryan Bissett</span><a href="index.html" style="color:inherit">ZagPlan home</a></div>
+</section>
+
+<section class="slide" id="takeaways" aria-label="Takeaways slide">
+  <div class="who"><h1>Takeaways</h1><span>Ryan Bissett</span></div>
+  <div class="tk">
+    <div>
+      <b>What did this make me think?</b>
+      <p>"Tedious" work is usually rules: prerequisites, class standing and open hours. Software can follow rules faster and more reliably than a person flipping through a catalog.</p>
+    </div>
+    <div>
+      <b>The biggest lesson</b>
+      <p>Start from the real requirements. Reading the actual BBA catalog ("choose one of," junior standing, the lower-division gate) shaped the tool more than any design choice.</p>
+    </div>
+    <div>
+      <b>The hardest part</b>
+      <p>Getting it live. My Cloudflare link kept showing "Hello world" because it never built from my GitHub repo.</p>
+      <p>I compared it with a site that worked, put the tool in one HTML file at the top of the repo, and published with GitHub Pages.</p>
+    </div>
+  </div>
+  <button class="back" type="button" data-go="home">&larr; Back to home</button>
+</section>
+
+</div>
+<script>
+{
+  const go = (id) => {
+    document.querySelectorAll(".slide").forEach((s) => s.classList.toggle("on", s.id === id));
+    try { history.replaceState(null, "", id === "home" ? location.pathname : "#" + id); } catch (e) {}
+  };
+  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); go(b.dataset.go); }));
+  if (location.hash === "#takeaways") go("takeaways");
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") go("home"); });
+}
+</script>
+</body>
+</html>
